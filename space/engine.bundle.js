@@ -451,9 +451,7 @@ const KNOWN_CALQUE_TRAPS = [
         if (/\bkeseimbangan\s+(?:akun|rekening|dompet|e-?wallet|saldo|kas|uang|tabungan|giro|deposito|kartu|pinjaman|pokok|kredit|debit|tersedia|efektif|tercatat|pembukuan|saat\s+ini|tersisa|berjalan|akhir|awal|pembukaan|penutupan|total|minimum|mengendap|utama)\b/i.test(val)) {
           return true;
         }
-        if (!/\bkeseimbangan\b/i.test(val)) return false;
-        if (!/\bsaldo\b/i.test(val)) return true;
-        return !/\bkeseimbangan\s+(?:hidup|kerja|putih|warna|audio|suara|stereo|tubuh|otot|emosional|mental|nutrisi|cairan|alam|ekosistem)\b/i.test(val);
+        return /\bkeseimbangan\b/i.test(val) && !/\bsaldo\b/i.test(val);
       },
     },
     fix: 'Saldo / Saldo rekening',
@@ -466,9 +464,7 @@ const KNOWN_CALQUE_TRAPS = [
         if (/\b(?:(?:tingkat|suku)\s+minat|minat\s+(?:tahunan|bulanan|harian|majemuk|pinjaman|deposito|tabungan|kredit|efektif|tetap|mengambang|flat|(?:yang\s+)?(?:diperoleh|dibayar(?:kan)?|berjalan|terutang|terakumulasi)))\b/i.test(val)) {
           return true;
         }
-        if (!/\bminat\b/i.test(val)) return false;
-        if (!/\bbunga\b/i.test(val)) return true;
-        return !/\b(?:(?:sesuai|berdasarkan|meningkatkan|menarik|menumbuhkan|membangkitkan|mengikuti|memenuhi)\s+minat|minat\s+(?:anda|kamu|mu|pengguna|nasabah|pelanggan|investor|pasar|beli|pembeli|publik|masyarakat|pribadi|baca|utama|khusus|dan\s+bakat))\b/i.test(val);
+        return /\bminat\b/i.test(val) && !/\bbunga\b/i.test(val);
       },
     },
     fix: 'Bunga / Suku bunga',

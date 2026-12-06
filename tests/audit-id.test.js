@@ -2096,9 +2096,11 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
   const goodFintechCatalog = {
     'Account balance': 'Saldo rekening',
     'Account balance and work-life balance': 'Saldo rekening dan keseimbangan hidup',
+    'Account balance and work-life balance tips': 'Saldo rekening dan keseimbangan antara pekerjaan dan kehidupan',
     'Interest rate': 'Suku bunga',
     'Interest rate offers tailored to your interests.': 'Penawaran suku bunga sesuai minat Anda.',
     'Lower interest rates increase investor interest': 'Suku bunga yang lebih rendah meningkatkan minat investor.',
+    'Low interest rates increase interest in saving': 'Suku bunga rendah membuat minat menabung meningkat',
     'Loan principal': 'Pokok pinjaman',
     'Payment settlement': 'Penyelesaian transaksi',
     'Payment settlement dispute resolution': 'Penyelesaian sengketa pembayaran',
