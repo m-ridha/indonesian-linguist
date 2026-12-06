@@ -2096,6 +2096,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
   const goodFintechCatalog = {
     'Account balance': 'Saldo rekening',
     'Account balance and balance at the start of yoga practice': 'Saldo rekening dan keseimbangan di awal latihan yoga',
+    'Opening balance and balance at the start of yoga practice': 'Saldo awal dan keseimbangan di awal latihan yoga',
     'Account balance and work-life balance': 'Saldo rekening dan keseimbangan hidup',
     'Account balance and work-life balance tips': 'Saldo rekening dan keseimbangan antara pekerjaan dan kehidupan',
     'Account balance and current work-life balance': 'Saldo rekening dan keseimbangan saat ini antara pekerjaan dan kehidupan',
@@ -2134,6 +2135,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
   const mixedCompoundCalques = {
     'Account balance and wallet balance': 'Saldo rekening dan keseimbangan dompet',
     'Current balance and current wallet balance': 'Saldo saat ini dan keseimbangan saat ini untuk dompet',
+    'Current balance and opening balance for this month': 'Saldo saat ini dan keseimbangan pada awal bulan ini',
     'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini',
     'Ledger balance and current balance': 'Saldo pembukuan dan keseimbangan saat ini',
     'Base interest rate and annual interest rate': 'Suku bunga dasar dan tingkat minat tahunan',
@@ -2144,7 +2146,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Review payment settlement and dispute resolution for users before merchant settlement': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa pengguna sebelum penyelesaian sengketa merchant',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian sengketa',
   };
-  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 11);
+  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 12);
   assert.equal(
     auditDictionary({
       'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini Anda',
