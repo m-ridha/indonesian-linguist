@@ -458,13 +458,13 @@ const KNOWN_CALQUE_TRAPS = [
         }
         const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
         if (
-          /\bkeseimbangan\s+(?:pada|di)\s+(?:awal|pembukaan)(?:\s+(?:\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|\{[^}]+\}|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet)(?:\s+(?:januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|ini|tersebut|lalu|depan|berikutnya|sebelumnya|\d{4}))?))?(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
+          /\bkeseimbangan\s+(?:pada|di)\s+(?:awal|pembukaan)(?:\s+(?:\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|\{[^}]+\}|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet)(?:\s+(?!(?:saat|ketika|sewaktu|selama|sebelum|sesudah|setelah|dalam|untuk|antara|pada|di|dari|ke|dan|atau|serta|adalah|sebesar|mencapai)\b)[a-z0-9-]+){0,2}))?(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
           /(?:^|[^a-z0-9])(?:opening|starting)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)
         ) {
           return true;
         }
         if (
-          /\bkeseimbangan\s+(?:pada|di)\s+(?:akhir|penutupan)(?:\s+(?:\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|\{[^}]+\}|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet)(?:\s+(?:januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|ini|tersebut|lalu|depan|berikutnya|sebelumnya|\d{4}))?))?(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
+          /\bkeseimbangan\s+(?:pada|di)\s+(?:akhir|penutupan)(?:\s+(?:\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|\{[^}]+\}|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet)(?:\s+(?!(?:saat|ketika|sewaktu|selama|sebelum|sesudah|setelah|dalam|untuk|antara|pada|di|dari|ke|dan|atau|serta|adalah|sebesar|mencapai)\b)[a-z0-9-]+){0,2}))?(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
           /(?:^|[^a-z0-9])(?:closing|ending)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)
         ) {
           return true;
