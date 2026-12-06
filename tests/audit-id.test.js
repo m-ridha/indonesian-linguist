@@ -2097,6 +2097,8 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Account balance': 'Saldo rekening',
     'Account balance and balance at the start of yoga practice': 'Saldo rekening dan keseimbangan di awal latihan yoga',
     'Opening balance and balance at the start of yoga practice': 'Saldo awal dan keseimbangan di awal latihan yoga',
+    'Opening balance and balance at the start of a yoga day': 'Saldo awal dan keseimbangan di awal hari latihan yoga',
+    'Closing balance and balance at the end of a yoga day': 'Saldo akhir dan keseimbangan di akhir hari latihan yoga',
     'Your opening balance and balance at the start of yoga practice': 'Saldo rekening Anda pada awal bulan dan keseimbangan di awal latihan yoga',
     "Opening balance and balance at the start of this month's yoga practice": 'Saldo yang tercatat pada awal bulan dan keseimbangan di awal bulan saat latihan yoga',
     "Opening balance for January, opening balance for February, and balance at the start of this month's yoga practice": 'Saldo awal Januari dan Februari, serta keseimbangan di awal bulan saat latihan yoga',
