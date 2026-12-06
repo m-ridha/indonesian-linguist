@@ -454,7 +454,11 @@ const KNOWN_CALQUE_TRAPS = [
           return true;
         }
         const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
-        if (/\bkeseimbangan\s+saat\s+ini\b/i.test(val) && /(?:^|[^a-z0-9])current[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)) {
+        if (
+          /\bkeseimbangan\s+saat\s+ini\b/i.test(val) &&
+          /(?:^|[^a-z0-9])current[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText) &&
+          !/\bsaldo\s+(?:saat\s+ini|tercatat|pembukuan|berjalan)\b/i.test(val)
+        ) {
           return true;
         }
         return /\bkeseimbangan\b/i.test(val) && !/\bsaldo\b/i.test(val);

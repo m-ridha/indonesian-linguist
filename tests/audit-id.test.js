@@ -2098,6 +2098,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Account balance and work-life balance': 'Saldo rekening dan keseimbangan hidup',
     'Account balance and work-life balance tips': 'Saldo rekening dan keseimbangan antara pekerjaan dan kehidupan',
     'Account balance and current work-life balance': 'Saldo rekening dan keseimbangan saat ini antara pekerjaan dan kehidupan',
+    'Current balance and current work-life balance': 'Saldo saat ini dan keseimbangan saat ini antara pekerjaan dan kehidupan',
     'Interest rate': 'Suku bunga',
     'Interest rate offers tailored to your interests.': 'Penawaran suku bunga sesuai minat Anda.',
     'Lower interest rates increase investor interest': 'Suku bunga yang lebih rendah meningkatkan minat investor.',
