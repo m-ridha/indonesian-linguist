@@ -58,4 +58,4 @@ You are a senior Indonesian linguist, software localization engineer, and editor
 - **Keep plugin assets synchronized**: Whenever `references/` or `scripts/` are modified, run `npm run sync` to mirror them into `skills/indonesian-linguist/` and run `npm test`.
 - **Engineering & release protocols (repo development)**: When contributing to or releasing `indonesian-linguist`, run all quality checks (`npm test`, `scripts/audit-id.js`, `npx markdownlint-cli2`) per [`docs/testing.md`](docs/testing.md), and adhere to the EGM draft release flow in [`docs/releases.md`](docs/releases.md).
 
-For full domain tables, polysemy dictionaries, and writing checklists, load [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-linguist/SKILL.md) and its files under [`references/`](references/README.md).
+For full domain tables, polysemy dictionaries, and writing checklists, load [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-linguist/SKILL.md) and its files under [`skills/indonesian-linguist/references/`](skills/indonesian-linguist/references/README.md).
