@@ -2101,6 +2101,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Lower interest rates increase investor interest': 'Suku bunga yang lebih rendah meningkatkan minat investor.',
     'Loan principal': 'Pokok pinjaman',
     'Payment settlement': 'Penyelesaian transaksi',
+    'Payment settlement dispute resolution': 'Penyelesaian sengketa pembayaran',
     'Dispute resolution for payment settlement': 'Penyelesaian sengketa terkait penyelesaian transaksi pembayaran',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian transaksi',
     'Maturity date': 'Tanggal jatuh tempo',

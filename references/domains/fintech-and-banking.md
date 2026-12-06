@@ -165,19 +165,19 @@ Retain these established practitioner and consumer terms naturally. Do not inven
 
 ## 5. Digital Banking & Payment UX Microcopy Patterns
 
-### A. Action Buttons & Directives (Base Imperatives / Zero-Prefix)
-Use base imperative verbs without `meN-` prefixes and without redundant pronouns:
-- `Transfer` $\rightarrow$ **`Transfer`** (or **`Kirim Dana`**)
-- `Pay now` $\rightarrow$ **`Bayar Sekarang`** (never `Membayar sekarang`)
-- `Top up balance` $\rightarrow$ **`Isi Saldo / Top Up`**
-- `Withdraw cash` $\rightarrow$ **`Tarik Tunai`**
+### A. Action Buttons & Directives (Base Imperatives / Zero-Prefix, Sentence Case)
+Use base imperative verbs without `meN-` prefixes, without redundant pronouns, and in Sentence case (capitalizing only the first word and acronyms such as `QRIS` or `VA`):
+- `Transfer` $\rightarrow$ **`Transfer`** (or **`Kirim dana`**)
+- `Pay now` $\rightarrow$ **`Bayar sekarang`** (never `Membayar sekarang`)
+- `Top up balance` $\rightarrow$ **`Isi saldo / Top up`**
+- `Withdraw cash` $\rightarrow$ **`Tarik tunai`**
 - `Scan QRIS` $\rightarrow$ **`Pindai QRIS`** (or **`Scan QRIS`** in consumer wallets)
-- `View statement` $\rightarrow$ **`Lihat Mutasi`** / **`Unduh Rekening Koran`**
-- `Apply for loan` $\rightarrow$ **`Ajukan Pinjaman`**
-- `Disburse funds` $\rightarrow$ **`Cairkan Dana`**
-- `Open time deposit` $\rightarrow$ **`Buka Deposito`**
-- `Freeze / Block card` $\rightarrow$ **`Blokir Sementara`** / **`Blokir Kartu`**
-- `Copy VA number` $\rightarrow$ **`Salin Nomor VA`**
+- `View statement` $\rightarrow$ **`Lihat mutasi`** / **`Unduh rekening koran`**
+- `Apply for loan` $\rightarrow$ **`Ajukan pinjaman`**
+- `Disburse funds` $\rightarrow$ **`Cairkan dana`**
+- `Open time deposit` $\rightarrow$ **`Buka deposito`**
+- `Freeze / Block card` $\rightarrow$ **`Blokir sementara`** / **`Blokir kartu`**
+- `Copy VA number` $\rightarrow$ **`Salin nomor VA`**
 
 ### B. Transaction & Verification Status Badges
 - `Success / Paid` $\rightarrow$ **`Berhasil`** / **`Sudah dibayar`** / **`Lunas`** *(for bills/loans)*
@@ -195,6 +195,6 @@ Use base imperative verbs without `meN-` prefixes and without redundant pronouns
 When a payment or transfer fails, users immediately fear losing money. Always communicate calmly, avoid blaming the user, and **explicitly state fund safety status**:
 - ❌ `Error sistem! Transaksi Anda gagal karena jaringan buruk.` (Alarming, vague on whether money was debited.)
 - ✅ **Balance untouched**: *Transaksi belum berhasil diproses. Saldo Anda tidak terpotong. Silakan coba beberapa saat lagi.*
-- ✅ **Pending bank confirmation**: *Transaksi sedang diproses oleh bank tujuan. Mohon tunggu maksimal 1x24 jam dan jangan mengulang transfer sebelum status diperbarui di Mutasi Rekening.*
+- ✅ **Pending bank confirmation**: *Transaksi sedang diproses oleh bank tujuan. Mohon tunggu sesuai estimasi waktu proses (`{sla}`, konfirmasi batas waktu aktual dengan bank atau PJP) dan jangan mengulang transfer sebelum status diperbarui di Mutasi Rekening.*
 - ❌ `Hati-hati! Jangan pernah bagikan OTP ke siapa pun ya.` (Overly casual `ya` on a security warning.)
 - ✅ *Kode OTP bersifat rahasia. Jangan bagikan kode ini kepada siapa pun, termasuk pihak yang mengatasnamakan bank.*

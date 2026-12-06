@@ -481,9 +481,13 @@ const KNOWN_CALQUE_TRAPS = [
       test(val, key, sourceVal) {
         if (/\b(?:pemukiman|permukiman)\b/i.test(val)) return true;
         if (!/\bpenyelesaian\s+sengketa\b/i.test(val)) return false;
+        const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
+        const sourceWithoutSettlementDispute = sourceText.replace(/\bsettlement[\s_-]+disputes?\b/gi, '');
+        if (!/(?:^|[^a-z0-9])(?:(?:payment|merchant|transaction|fund|daily|auto|instant|batch|bank|clearing)[\s_-]+settlement|settlement[\s_-]+(?:account|batch|cycle|payout))(?=$|[^a-z0-9])/i.test(sourceWithoutSettlementDispute)) {
+          return false;
+        }
         const hasValidSettlement = /\b(?:penyelesaian\s+(?:transaksi|pembayaran)|settlement|dana\s+masuk)\b/i.test(val);
         if (!hasValidSettlement) return true;
-        const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
         const pairs = [
           ['pembayaran', 'payment'],
           ['transaksi', 'transaction'],
@@ -495,7 +499,7 @@ const KNOWN_CALQUE_TRAPS = [
         for (const [idMod, enMod] of pairs) {
           if (new RegExp(`\\bpenyelesaian\\s+sengketa\\s+${idMod}\\b`, 'i').test(val)) {
             const hasMatchingDispute = new RegExp(
-              `\\b(?:${enMod}s?[\\s_-]+disputes?|disputes?(?:\\s+resolution)?\\s+(?:for|of|over|on|about|regarding)\\s+(?:a\\s+|the\\s+)?${enMod}s?)\\b`,
+              `\\b(?:${enMod}s?(?:[\\s_-]+settlement)?[\\s_-]+disputes?|disputes?(?:\\s+resolution)?\\s+(?:for|of|over|on|about|regarding)\\s+(?:a\\s+|the\\s+)?${enMod}s?)\\b`,
               'i',
             ).test(sourceText);
             if (!hasMatchingDispute) return true;
