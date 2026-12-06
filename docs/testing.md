@@ -32,9 +32,9 @@ Unit tests for `scripts/audit-id.js`:
 - **Prose Auditing (`auditText`)**: Tests clean natural Indonesian against samples containing banned chat abbreviations (`yg`, `dgn`, `utk`), non-standard words (`silahkan`, `merubah`), and AI slop (`hiruk pikuk`, stylistic em dashes `—`).
 - **Protected Code Blocks**: Ensures code blocks (triple backticks, triple tildes `~~~`, and 4-space indented blocks) are not flagged as prose errors.
 - **Nested Markdown Lists**: Validates that 4-space indented nested list items (e.g. `- Petunjuk\n\n    - Silahkan lanjutkan.`) remain audited as prose.
-- **Dictionary Auditing (`auditDictionary`)**: Checks flat and nested locale dictionaries for silent English fallbacks (`key === value`), placeholder mismatches, and known UI calque traps (*Back* -> *Punggung*, *Clear rating* -> *Peringkat yang jelas*).
-- **JS Locale Parsing (`parseSimpleJsLocale`)**: Tests parsing of unquoted and quoted keys, stripping of line/block comments outside string literals, and error throwing on unsupported syntax.
-- **CLI Runner**: Executes the CLI runner against clean and defective files to confirm non-zero exit codes on errors.
+- **Dictionary Auditing (`auditDictionary`)**: Checks flat and nested locale dictionaries for silent English fallbacks (`key === value`), placeholder parity and malformed braces, pronoun consistency, traversal safety limits, and known UI/domain calque traps across general UI, fitness (*Back* -> *Punggung*, *Clear rating* -> *Peringkat yang jelas*), medical, and fintech/banking terms.
+- **Locale Format Parsers**: Tests `parseSimpleJsLocale` (unquoted/quoted JS keys, stripping comments outside string literals, error handling on unsupported syntax), `parseAndroidXmlLocale` (`<string>`, `<string-array>`, `<plurals>`), and `parseIosStringsLocale` (`"key" = "value";` and escapes).
+- **CLI Runner**: Executes the CLI runner against clean and defective files (plus `--source`, `--pronoun`, and `--register` options) to confirm non-zero exit codes on errors and safe diagnostic output.
 
 ### `tests/space-engine.test.js`
 Space engine and bundle synchronization tests:
@@ -70,5 +70,5 @@ When adding a new linguistic rule, domain term, or auditor fix:
    - Add a positive test verifying the correct natural Indonesian form passes cleanly.
 2. **Implement the Rule**:
    - Update `scripts/audit-id.js` (e.g. `NON_STANDARD_WORDS`, `KNOWN_CALQUE_TRAPS`, or `RETAINED_LOANWORD_PATTERNS`).
-3. **Verify Zero Regressions**:
-   - Run `npm test` to verify all existing and new tests pass.
+3. **Synchronize Derived Assets & Verify Zero Regressions**:
+   - Run `npm run build:space && npm run sync` whenever `scripts/`, `references/`, or `SKILL.md` changes, then run `npm test` to verify all existing and new tests pass.

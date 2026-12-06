@@ -20,7 +20,7 @@
 
 <br>
 
-**Indonesian Linguist** is an expert language, software localization (i18n/UX microcopy), and anti-slop writing engine for AI coding agents. It enforces EYD V and KBBI VI grammar, resolves isolated UI polysemy traps, compacts mobile layouts without SMS slang, retains established developer and fitness loanwords, and eliminates Indonesian AI slop.
+**Indonesian Linguist** is an expert language, software localization (i18n/UX microcopy), and anti-slop writing engine for AI coding agents. It enforces EYD V and KBBI VI grammar, resolves isolated UI polysemy traps, compacts mobile layouts without SMS slang, retains established developer, fitness, medical, and fintech loanwords, and eliminates Indonesian AI slop.
 
 ---
 
