@@ -2145,6 +2145,10 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Current balance and closing balance for this month': 'Saldo saat ini dan keseimbangan pada akhir bulan ini',
     'Current balance and opening balance for 2026': 'Saldo saat ini dan keseimbangan pada awal 2026',
     'Current balance and opening balance for the fiscal year': 'Saldo saat ini dan keseimbangan pada awal tahun fiskal',
+    'Current balance and opening balance for the next fiscal year 2027': 'Saldo saat ini dan keseimbangan pada awal tahun fiskal berikutnya 2027',
+    'Current balance and closing balance for the next fiscal year 2027': 'Saldo saat ini dan keseimbangan pada akhir tahun fiskal berikutnya 2027',
+    'Current balance and opening balance for January 2027': 'Saldo saat ini dan keseimbangan pada awal bulan Januari tahun 2027',
+    'Current balance and closing balance for January 2027': 'Saldo saat ini dan keseimbangan pada akhir bulan Januari tahun 2027',
     'Opening balance for January and opening balance for February': 'Saldo pada awal Januari dan keseimbangan pada awal Februari',
     'Closing balance for January and closing balance for February': 'Saldo pada akhir Januari dan keseimbangan pada akhir Februari',
     'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini',
@@ -2157,7 +2161,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Review payment settlement and dispute resolution for users before merchant settlement': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa pengguna sebelum penyelesaian sengketa merchant',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian sengketa',
   };
-  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 17);
+  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 21);
   assert.equal(
     auditDictionary({
       'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini Anda',

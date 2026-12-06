@@ -458,13 +458,13 @@ const KNOWN_CALQUE_TRAPS = [
         }
         const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
         if (
-          /\bkeseimbangan\s+(?:pada|di)\s+(?:awal|pembukaan)(?:\s+(?:\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|\{[^}]+\}|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet)(?:\s+(?:fiskal|buku|kalender|akuntansi|pajak|anggaran|berjalan|penagihan|tagihan|pembukuan|laporan|kerja|ini|tersebut|lalu|depan|berikutnya|sebelumnya|pertama|kedua|ketiga|keempat|terakhir|ke-\d+|\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|\{[^}]+\})){0,2}))?(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
+          /\bkeseimbangan\s+(?:pada|di)\s+(?:awal|pembukaan)(?:\s+(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|rekening|akun|dompet|fiskal|buku|kalender|akuntansi|pajak|anggaran|berjalan|penagihan|kerja|ini|tersebut|lalu|depan|berikutnya|sebelumnya|pertama|kedua|ketiga|keempat|terakhir|ke-\d+|\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|\{[^}\s]+\}))*(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
           /(?:^|[^a-z0-9])(?:opening|starting)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)
         ) {
           return true;
         }
         if (
-          /\bkeseimbangan\s+(?:pada|di)\s+(?:akhir|penutupan)(?:\s+(?:\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|\{[^}]+\}|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet)(?:\s+(?:fiskal|buku|kalender|akuntansi|pajak|anggaran|berjalan|penagihan|tagihan|pembukuan|laporan|kerja|ini|tersebut|lalu|depan|berikutnya|sebelumnya|pertama|kedua|ketiga|keempat|terakhir|ke-\d+|\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|\{[^}]+\})){0,2}))?(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
+          /\bkeseimbangan\s+(?:pada|di)\s+(?:akhir|penutupan)(?:\s+(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|rekening|akun|dompet|fiskal|buku|kalender|akuntansi|pajak|anggaran|berjalan|penagihan|kerja|ini|tersebut|lalu|depan|berikutnya|sebelumnya|pertama|kedua|ketiga|keempat|terakhir|ke-\d+|\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|\{[^}\s]+\}))*(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
           /(?:^|[^a-z0-9])(?:closing|ending)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)
         ) {
           return true;
