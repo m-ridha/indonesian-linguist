@@ -179,7 +179,7 @@ agy plugin install https://github.com/m-ridha/indonesian-linguist
 gemini extensions install https://github.com/m-ridha/indonesian-linguist
 ```
 
-Or install only the self-contained skill folder via `npx skills add m-ridha/indonesian-linguist` (or copy `skills/indonesian-linguist/` into `"$HOME/.gemini/config/skills/indonesian-linguist"`).
+Or install only the self-contained skill folder via `npx skills add m-ridha/indonesian-linguist` (or copy `skills/indonesian-linguist/` into `"$HOME/.gemini/config/skills/indonesian-linguist"` for Antigravity or `"$HOME/.gemini/skills/indonesian-linguist"` for Gemini CLI).
 
 ### Claude Code
 
@@ -201,7 +201,7 @@ codex plugin marketplace add m-ridha/indonesian-linguist
 codex plugin add indonesian-linguist@indonesian-linguist
 ```
 
-Or install globally into `~/.agents/skills/` via `npx skills add m-ridha/indonesian-linguist` (or copy `skills/indonesian-linguist/` into `"$HOME/.agents/skills/indonesian-linguist"`).
+Alternatively, install globally into `~/.agents/skills/` via `npx skills add m-ridha/indonesian-linguist -g` (or copy `skills/indonesian-linguist/` into `"$HOME/.agents/skills/indonesian-linguist"`).
 
 ### GitHub Copilot CLI
 
