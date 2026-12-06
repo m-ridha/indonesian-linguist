@@ -2118,9 +2118,10 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Account balance and wallet balance': 'Saldo rekening dan keseimbangan dompet',
     'Base interest rate and annual interest rate': 'Suku bunga dasar dan tingkat minat tahunan',
     'Payment settlement and merchant settlement': 'Penyelesaian transaksi dan penyelesaian sengketa merchant',
+    'Review payment settlement, merchant settlement, and a dispute': 'Tinjau penyelesaian transaksi, penyelesaian sengketa merchant, dan sengketa',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian sengketa',
   };
-  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 4);
+  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 5);
 
   // Non-financial contexts must NOT be falsely flagged
   const nonFinancialCatalog = {
