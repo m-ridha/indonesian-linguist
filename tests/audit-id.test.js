@@ -2137,6 +2137,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Account balance and wallet balance': 'Saldo rekening dan keseimbangan dompet',
     'Current balance and current wallet balance': 'Saldo saat ini dan keseimbangan saat ini untuk dompet',
     'Current balance and opening balance for this month': 'Saldo saat ini dan keseimbangan pada awal bulan ini',
+    'Current balance and opening balance for 2026': 'Saldo saat ini dan keseimbangan pada awal 2026',
     'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini',
     'Ledger balance and current balance': 'Saldo pembukuan dan keseimbangan saat ini',
     'Base interest rate and annual interest rate': 'Suku bunga dasar dan tingkat minat tahunan',
@@ -2147,7 +2148,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Review payment settlement and dispute resolution for users before merchant settlement': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa pengguna sebelum penyelesaian sengketa merchant',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian sengketa',
   };
-  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 12);
+  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 13);
   assert.equal(
     auditDictionary({
       'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini Anda',
