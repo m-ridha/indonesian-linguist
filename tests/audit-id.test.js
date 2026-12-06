@@ -2095,6 +2095,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
   // Natural Indonesian fintech translations pass cleanly (including compound sentences with separate non-financial concepts)
   const goodFintechCatalog = {
     'Account balance': 'Saldo rekening',
+    'Account balance and balance at the start of yoga practice': 'Saldo rekening dan keseimbangan di awal latihan yoga',
     'Account balance and work-life balance': 'Saldo rekening dan keseimbangan hidup',
     'Account balance and work-life balance tips': 'Saldo rekening dan keseimbangan antara pekerjaan dan kehidupan',
     'Account balance and current work-life balance': 'Saldo rekening dan keseimbangan saat ini antara pekerjaan dan kehidupan',
@@ -2110,6 +2111,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Dispute resolution for payment settlement': 'Penyelesaian sengketa terkait penyelesaian transaksi pembayaran',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian transaksi',
     'Review payment settlement and dispute resolution for merchant payments': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa pembayaran merchant',
+    'Review payment settlement and dispute resolution for in-app payments': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa pembayaran dalam aplikasi',
     'Review payment settlement and daily resolution of disputes': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa harian',
     'Maturity date': 'Tanggal jatuh tempo',
     'Dividend yield': 'Imbal hasil dividen',
@@ -2143,6 +2145,12 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian sengketa',
   };
   assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 11);
+  assert.equal(
+    auditDictionary({
+      'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini Anda',
+    }).filter((f) => f.rule === 'polysemy-calque').length,
+    1,
+  );
 
   // Non-financial contexts must NOT be falsely flagged
   const nonFinancialCatalog = {
