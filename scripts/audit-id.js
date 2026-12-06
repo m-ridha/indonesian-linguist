@@ -456,25 +456,29 @@ const KNOWN_CALQUE_TRAPS = [
         ) {
           return true;
         }
-        const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
+        const countMatches = (str, re) => (str.match(re) || []).length;
+        const countSource = (re) => Math.max(
+          countMatches(String(key || ''), re),
+          typeof sourceVal === 'string' ? countMatches(sourceVal, re) : 0,
+        );
         if (
           /\bkeseimbangan\s+(?:pada|di)\s+(?:awal|pembukaan)(?=$|[,.;:!?]|\s+(?:\d|q[1-4]\b|\{|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet|ini|tersebut|Anda|kamu|nasabah|dan|atau|serta|adalah|sebesar|mencapai)\b))/i.test(val) &&
-          /(?:^|[^a-z0-9])(?:opening|starting)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText) &&
-          !/\bsaldo(?:mu|nya)?\b(?:(?!\b(?:dan|atau|serta|tetapi|namun|keseimbangan)\b)[^,.;:!?]){0,50}\b(?:awal|pembukaan)\b/i.test(val)
+          countMatches(val, /\bsaldo(?:mu|nya)?\b(?:(?!\b(?:dan|atau|serta|tetapi|namun|keseimbangan)\b)[^,.;:!?]){0,50}\b(?:awal|pembukaan)\b/gi) <
+            countSource(/(?:^|[^a-z0-9])(?:opening|starting)[\s_-]+balance(?=$|[^a-z0-9])/gi)
         ) {
           return true;
         }
         if (
           /\bkeseimbangan\s+(?:pada|di)\s+(?:akhir|penutupan)(?=$|[,.;:!?]|\s+(?:\d|q[1-4]\b|\{|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet|ini|tersebut|Anda|kamu|nasabah|dan|atau|serta|adalah|sebesar|mencapai)\b))/i.test(val) &&
-          /(?:^|[^a-z0-9])(?:closing|ending)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText) &&
-          !/\bsaldo(?:mu|nya)?\b(?:(?!\b(?:dan|atau|serta|tetapi|namun|keseimbangan)\b)[^,.;:!?]){0,50}\b(?:akhir|penutupan)\b/i.test(val)
+          countMatches(val, /\bsaldo(?:mu|nya)?\b(?:(?!\b(?:dan|atau|serta|tetapi|namun|keseimbangan)\b)[^,.;:!?]){0,50}\b(?:akhir|penutupan)\b/gi) <
+            countSource(/(?:^|[^a-z0-9])(?:closing|ending)[\s_-]+balance(?=$|[^a-z0-9])/gi)
         ) {
           return true;
         }
         if (
           /\bkeseimbangan\s+saat\s+ini(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
-          /(?:^|[^a-z0-9])current[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText) &&
-          !/\bsaldo(?:mu|nya)?\b(?:(?!\b(?:dan|atau|serta|tetapi|namun|keseimbangan)\b)[^,.;:!?]){0,50}\bsaat\s+ini\b/i.test(val)
+          countMatches(val, /\bsaldo(?:mu|nya)?\b(?:(?!\b(?:dan|atau|serta|tetapi|namun|keseimbangan)\b)[^,.;:!?]){0,50}\bsaat\s+ini\b/gi) <
+            countSource(/(?:^|[^a-z0-9])current[\s_-]+balance(?=$|[^a-z0-9])/gi)
         ) {
           return true;
         }
