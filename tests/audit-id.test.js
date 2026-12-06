@@ -2102,6 +2102,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Loan principal': 'Pokok pinjaman',
     'Payment settlement': 'Penyelesaian transaksi',
     'Dispute resolution for payment settlement': 'Penyelesaian sengketa terkait penyelesaian transaksi pembayaran',
+    'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian transaksi',
     'Maturity date': 'Tanggal jatuh tempo',
     'Dividend yield': 'Imbal hasil dividen',
     'Bank run': 'Penarikan dana massal',
@@ -2116,8 +2117,10 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
   const mixedCompoundCalques = {
     'Account balance and wallet balance': 'Saldo rekening dan keseimbangan dompet',
     'Base interest rate and annual interest rate': 'Suku bunga dasar dan tingkat minat tahunan',
+    'Payment settlement and merchant settlement': 'Penyelesaian transaksi dan penyelesaian sengketa merchant',
+    'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian sengketa',
   };
-  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 2);
+  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 4);
 
   // Non-financial contexts must NOT be falsely flagged
   const nonFinancialCatalog = {

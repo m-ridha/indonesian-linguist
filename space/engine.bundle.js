@@ -477,13 +477,14 @@ const KNOWN_CALQUE_TRAPS = [
   {
     keyMatch: /(?:^|[^a-z0-9])(?:(?:payment|merchant|transaction|fund|daily|auto|instant|batch|bank|clearing)[\s_-]+settlement|settlement[\s_-]+(?:account|batch|cycle|payout))(?=$|[^a-z0-9])/i,
     badVal: {
-      /** @param {string} val */
-      test(val) {
+      /** @param {string} val @param {string} [key] @param {unknown} [sourceVal] */
+      test(val, key, sourceVal) {
         if (/\b(?:pemukiman|permukiman)\b/i.test(val)) return true;
-        if (/\bpenyelesaian\s+sengketa\s+(?:pembayaran|transaksi|merchant|dana|bank|kliring)\b/i.test(val)) {
-          return true;
-        }
-        return /\bpenyelesaian\s+sengketa\b/i.test(val) && !/\b(?:penyelesaian\s+(?:transaksi|pembayaran)|settlement|dana\s+masuk)\b/i.test(val);
+        if (!/\bpenyelesaian\s+sengketa\b/i.test(val)) return false;
+        const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
+        const hasValidSettlement = /\b(?:penyelesaian\s+(?:transaksi|pembayaran)|settlement|dana\s+masuk)\b/i.test(val);
+        if (hasValidSettlement && /\bdisputes?\b/i.test(sourceText)) return false;
+        return !hasValidSettlement || /\bpenyelesaian\s+sengketa\s+(?:pembayaran|transaksi|merchant|dana|bank|kliring)\b/i.test(val);
       },
     },
     fix: 'Penyelesaian transaksi (Settlement) / Dana masuk',
