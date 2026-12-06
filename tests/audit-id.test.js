@@ -2104,6 +2104,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Payment settlement dispute resolution': 'Penyelesaian sengketa pembayaran',
     'Dispute resolution for payment settlement': 'Penyelesaian sengketa terkait penyelesaian transaksi pembayaran',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian transaksi',
+    'Review payment settlement and dispute resolution for merchant payments': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa pembayaran merchant',
     'Maturity date': 'Tanggal jatuh tempo',
     'Dividend yield': 'Imbal hasil dividen',
     'Bank run': 'Penarikan dana massal',
@@ -2117,12 +2118,15 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
   // Compound sentences where a second financial phrase is still calqued remain caught
   const mixedCompoundCalques = {
     'Account balance and wallet balance': 'Saldo rekening dan keseimbangan dompet',
+    'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini',
     'Base interest rate and annual interest rate': 'Suku bunga dasar dan tingkat minat tahunan',
+    'Loan interest and interest earned': 'Bunga pinjaman dan minat yang diperoleh',
     'Payment settlement and merchant settlement': 'Penyelesaian transaksi dan penyelesaian sengketa merchant',
     'Review payment settlement, merchant settlement, and a dispute': 'Tinjau penyelesaian transaksi, penyelesaian sengketa merchant, dan sengketa',
+    'Review payment settlement, daily settlement, and a dispute': 'Tinjau penyelesaian transaksi, penyelesaian sengketa harian, dan sengketa',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian sengketa',
   };
-  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 5);
+  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 8);
 
   // Non-financial contexts must NOT be falsely flagged
   const nonFinancialCatalog = {

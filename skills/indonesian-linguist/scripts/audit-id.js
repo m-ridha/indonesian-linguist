@@ -450,10 +450,12 @@ const KNOWN_CALQUE_TRAPS = [
     badVal: {
       /** @param {string} val */
       test(val) {
-        if (/\bkeseimbangan\s+(?:akun|rekening|dompet|saldo|kas|tabungan|kartu|pinjaman|pokok|kredit|debit|tersedia|efektif|akhir|awal|total|minimum)\b/i.test(val)) {
+        if (/\bkeseimbangan\s+(?:akun|rekening|dompet|e-?wallet|saldo|kas|uang|tabungan|giro|deposito|kartu|pinjaman|pokok|kredit|debit|tersedia|efektif|tercatat|pembukuan|saat\s+ini|tersisa|berjalan|akhir|awal|pembukaan|penutupan|total|minimum|mengendap|utama)\b/i.test(val)) {
           return true;
         }
-        return /\bkeseimbangan\b/i.test(val) && !/\bsaldo\b/i.test(val);
+        if (!/\bkeseimbangan\b/i.test(val)) return false;
+        if (!/\bsaldo\b/i.test(val)) return true;
+        return !/\bkeseimbangan\s+(?:hidup|kerja|putih|warna|audio|suara|stereo|tubuh|otot|emosional|mental|nutrisi|cairan|alam|ekosistem)\b/i.test(val);
       },
     },
     fix: 'Saldo / Saldo rekening',
@@ -463,10 +465,12 @@ const KNOWN_CALQUE_TRAPS = [
     badVal: {
       /** @param {string} val */
       test(val) {
-        if (/\b(?:(?:tingkat|suku)\s+minat|minat\s+(?:tahunan|bulanan|harian|majemuk|pinjaman|deposito|tabungan|kredit|efektif|tetap|mengambang|flat))\b/i.test(val)) {
+        if (/\b(?:(?:tingkat|suku)\s+minat|minat\s+(?:tahunan|bulanan|harian|majemuk|pinjaman|deposito|tabungan|kredit|efektif|tetap|mengambang|flat|(?:yang\s+)?(?:diperoleh|dibayar(?:kan)?|berjalan|terutang|terakumulasi)))\b/i.test(val)) {
           return true;
         }
-        return /\bminat\b/i.test(val) && !/\bbunga\b/i.test(val);
+        if (!/\bminat\b/i.test(val)) return false;
+        if (!/\bbunga\b/i.test(val)) return true;
+        return !/\b(?:(?:sesuai|berdasarkan|meningkatkan|menarik|menumbuhkan|membangkitkan|mengikuti|memenuhi)\s+minat|minat\s+(?:anda|kamu|mu|pengguna|nasabah|pelanggan|investor|pasar|beli|pembeli|publik|masyarakat|pribadi|baca|utama|khusus|dan\s+bakat))\b/i.test(val);
       },
     },
     fix: 'Bunga / Suku bunga',
@@ -497,11 +501,18 @@ const KNOWN_CALQUE_TRAPS = [
           ['dana', 'fund'],
           ['bank', 'bank'],
           ['kliring', 'clearing'],
+          ['harian', 'daily'],
+          ['otomatis', 'auto(?:matic)?'],
+          ['instan', 'instant'],
+          ['batch', 'batch'],
+          ['rekening', 'account'],
+          ['siklus', 'cycle'],
+          ['pencairan', 'payout'],
         ];
         for (const [idMod, enMod] of pairs) {
           if (new RegExp(`\\bpenyelesaian\\s+sengketa\\s+${idMod}\\b`, 'i').test(val)) {
             const hasMatchingDispute = new RegExp(
-              `\\b(?:${enMod}s?(?:[\\s_-]+settlement)?[\\s_-]+disputes?|disputes?(?:\\s+resolution)?\\s+(?:for|of|over|on|about|regarding)\\s+(?:a\\s+|the\\s+)?${enMod}s?)\\b`,
+              `\\b(?:${enMod}s?(?:[\\s_-]+settlement)?[\\s_-]+disputes?|disputes?(?:\\s+resolution)?\\s+(?:for|of|over|on|about|regarding)\\s+(?:(?!(?:and|or|but)\\b)[a-z-]+[\\s_-]+){0,2}${enMod}s?)\\b`,
               'i',
             ).test(sourceText);
             if (!hasMatchingDispute) return true;

@@ -70,7 +70,7 @@ The following table resolves high-frequency machine calques, false cognates, and
 | **Tenor / Loan term** | `Istilah pinjaman` | **Tenor / Jangka waktu pinjaman** | Repayment duration in months or years |
 | **Collateral** | `Sampingan / Jaminan sampingan` | **Agunan / Jaminan** | Pledged asset backing a credit facility (e.g., *Kredit Tanpa Agunan / KTA*) |
 | **Default** *(loan / bond)* | `Bawaan / Standar` | **Gagal bayar / Wanprestasi** | Failure to meet scheduled debt obligations |
-| **Grace period** | `Periode rahmat` | **Masa tenggang** | **Loans / installments**: defers repayment of principal and/or installments while interest may still accrue (refer readers to loan terms for applicable interest and fees). **Credit cards**: interest-free window before interest or late fees accrue |
+| **Grace period** | `Periode rahmat` | **Masa tenggang** | **Loans / installments**: defers repayment of principal and/or installments while interest may still accrue (refer readers to loan terms for applicable interest and fees). **Credit cards**: interest-free window on eligible purchases before interest or late fees accrue, subject to issuer payment conditions (cash advances may accrue interest without this window) |
 | **Underwriting** | `Menulis di bawah` | **Penilaian risiko kredit / *Underwriting*** | Credit/insurance risk evaluation before approval |
 | **Write-off** | `Menulis mati / Hapus tulis` | **Hapus buku** *(accounting write-off)* | Removes uncollectible receivables from the balance sheet while collection rights may remain intact; reserve **Hapus tagih** strictly for cancellation/extinguishment of the lender's collection claim |
 | **Prepayment / Early repayment** | `Pembayaran terlalu dini` | **Pelunasan dipercepat** | Settling a loan ahead of schedule |
@@ -172,7 +172,8 @@ Use base imperative verbs without `meN-` prefixes, without redundant pronouns, a
 - `Top up balance` $\rightarrow$ **`Isi saldo / Top up`**
 - `Withdraw cash` $\rightarrow$ **`Tarik tunai`**
 - `Scan QRIS` $\rightarrow$ **`Pindai QRIS`** (or **`Scan QRIS`** in consumer wallets)
-- `View statement` $\rightarrow$ **`Lihat mutasi`** / **`Unduh rekening koran`**
+- `View statement` $\rightarrow$ **`Lihat mutasi`** / **`Lihat rekening koran`**
+- `Download statement` $\rightarrow$ **`Unduh rekening koran`**
 - `Apply for loan` $\rightarrow$ **`Ajukan pinjaman`**
 - `Disburse funds` $\rightarrow$ **`Cairkan dana`**
 - `Open time deposit` $\rightarrow$ **`Buka deposito`**
@@ -195,6 +196,6 @@ Use base imperative verbs without `meN-` prefixes, without redundant pronouns, a
 When a payment or transfer fails, users immediately fear losing money. Always communicate calmly, avoid blaming the user, and **explicitly state fund safety status**:
 - ❌ `Error sistem! Transaksi Anda gagal karena jaringan buruk.` (Alarming, vague on whether money was debited.)
 - ✅ **Balance untouched**: *Transaksi belum berhasil diproses. Saldo Anda tidak terpotong. Silakan coba beberapa saat lagi.*
-- ✅ **Pending bank confirmation**: *Transaksi sedang diproses oleh bank tujuan. Mohon tunggu sesuai estimasi waktu proses (`{sla}`, konfirmasi batas waktu aktual dengan bank atau PJP) dan jangan mengulang transfer sebelum status diperbarui di Mutasi Rekening.*
+- ✅ **Pending bank confirmation**: *Transaksi sedang diproses oleh bank tujuan. Mohon tunggu hingga {sla} dan jangan mengulang transfer sebelum status diperbarui di Mutasi Rekening.* (Replace `{sla}` with the actual deadline confirmed by the bank or PJP.)
 - ❌ `Hati-hati! Jangan pernah bagikan OTP ke siapa pun ya.` (Overly casual `ya` on a security warning.)
 - ✅ *Kode OTP bersifat rahasia. Jangan bagikan kode ini kepada siapa pun, termasuk pihak yang mengatasnamakan bank.*
