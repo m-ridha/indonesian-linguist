@@ -456,23 +456,23 @@ const KNOWN_CALQUE_TRAPS = [
         }
         const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
         if (
-          /\bkeseimbangan\s+(?:pada|di)\s+(?:awal|pembukaan)\b/i.test(val) &&
+          /\bkeseimbangan\s+(?:pada|di)\s+(?:awal|pembukaan)(?=$|[,.;:!?]|\s+(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|rekening|akun|dompet|ini|tersebut|Anda|kamu|nasabah|dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
           /(?:^|[^a-z0-9])(?:opening|starting)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText) &&
-          !/\bsaldo(?:\s+(?:akun|rekening|dompet|tabungan|kartu|kas|e-?wallet|giro))?(?:\s+(?:pada|di))?\s+(?:awal|pembukaan)\b/i.test(val)
+          !/\bsaldo(?:\s+(?:akun|rekening|dompet|tabungan|kartu|kas|e-?wallet|giro)(?:mu|nya)?)?(?:\s+(?:Anda|kamu|nasabah))?(?:\s+(?:pada|di))?\s+(?:awal|pembukaan)\b/i.test(val)
         ) {
           return true;
         }
         if (
-          /\bkeseimbangan\s+(?:pada|di)\s+(?:akhir|penutupan)\b/i.test(val) &&
+          /\bkeseimbangan\s+(?:pada|di)\s+(?:akhir|penutupan)(?=$|[,.;:!?]|\s+(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|rekening|akun|dompet|ini|tersebut|Anda|kamu|nasabah|dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
           /(?:^|[^a-z0-9])(?:closing|ending)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText) &&
-          !/\bsaldo(?:\s+(?:akun|rekening|dompet|tabungan|kartu|kas|e-?wallet|giro))?(?:\s+(?:pada|di))?\s+(?:akhir|penutupan)\b/i.test(val)
+          !/\bsaldo(?:\s+(?:akun|rekening|dompet|tabungan|kartu|kas|e-?wallet|giro)(?:mu|nya)?)?(?:\s+(?:Anda|kamu|nasabah))?(?:\s+(?:pada|di))?\s+(?:akhir|penutupan)\b/i.test(val)
         ) {
           return true;
         }
         if (
           /\bkeseimbangan\s+saat\s+ini(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
           /(?:^|[^a-z0-9])current[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText) &&
-          !/\bsaldo(?:\s+(?:akun|rekening|dompet|tabungan|kartu|kas|e-?wallet|giro))?\s+saat\s+ini\b/i.test(val)
+          !/\bsaldo(?:\s+(?:akun|rekening|dompet|tabungan|kartu|kas|e-?wallet|giro)(?:mu|nya)?)?(?:\s+(?:Anda|kamu|nasabah))?\s+saat\s+ini\b/i.test(val)
         ) {
           return true;
         }
