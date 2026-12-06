@@ -2120,10 +2120,18 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     Cashback: 'Cashback',
   };
   assert.deepEqual(auditDictionary(goodFintechCatalog), []);
+  assert.deepEqual(
+    auditDictionary({
+      'Current balance and current work-life balance':
+        'Saldo tercatat dan keseimbangan saat ini antara pekerjaan dan kehidupan',
+    }),
+    [],
+  );
 
   // Compound sentences where a second financial phrase is still calqued remain caught
   const mixedCompoundCalques = {
     'Account balance and wallet balance': 'Saldo rekening dan keseimbangan dompet',
+    'Current balance and current wallet balance': 'Saldo saat ini dan keseimbangan saat ini untuk dompet',
     'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini',
     'Ledger balance and current balance': 'Saldo pembukuan dan keseimbangan saat ini',
     'Base interest rate and annual interest rate': 'Suku bunga dasar dan tingkat minat tahunan',
@@ -2134,7 +2142,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Review payment settlement and dispute resolution for users before merchant settlement': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa pengguna sebelum penyelesaian sengketa merchant',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian sengketa',
   };
-  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 10);
+  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 11);
 
   // Non-financial contexts must NOT be falsely flagged
   const nonFinancialCatalog = {

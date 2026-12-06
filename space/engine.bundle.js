@@ -448,12 +448,12 @@ const KNOWN_CALQUE_TRAPS = [
     badVal: {
       /** @param {string} val @param {string} [key] @param {unknown} [sourceVal] */
       test(val, key, sourceVal) {
-        if (/\bkeseimbangan\s+(?:akun|rekening|dompet|e-?wallet|saldo|kas|uang|tabungan|giro|deposito|kartu|pinjaman|pokok|kredit|debit|tersedia|efektif|tercatat|pembukuan|tersisa|berjalan|akhir|awal|pembukaan|penutupan|total|minimum|mengendap|utama)\b/i.test(val)) {
+        if (/\bkeseimbangan(?:\s+saat\s+ini)?(?:\s+(?:untuk|pada|di|dari))?\s+(?:akun|rekening|dompet|e-?wallet|saldo|kas|uang|tabungan|giro|deposito|kartu|pinjaman|pokok|kredit|debit|tersedia|efektif|tercatat|pembukuan|tersisa|berjalan|akhir|awal|pembukaan|penutupan|total|minimum|mengendap|utama)\b/i.test(val)) {
           return true;
         }
         const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
         if (
-          /\bkeseimbangan\s+saat\s+ini\b/i.test(val) &&
+          /\bkeseimbangan\s+saat\s+ini(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
           /(?:^|[^a-z0-9])current[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText) &&
           !/\bsaldo(?:\s+(?:akun|rekening|dompet|tabungan|kartu|kas|e-?wallet|giro))?\s+saat\s+ini\b/i.test(val)
         ) {
