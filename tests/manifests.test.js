@@ -74,10 +74,17 @@ test('all plugin manifests share the exact same pinned semver version and skill 
   }
 });
 
-test('single-skill architecture: skills/indonesian-linguist/SKILL.md matches root SKILL.md verbatim', () => {
-  const rootSkill = read('SKILL.md').replace(/\r\n/g, '\n');
-  const pluginSkill = read('skills/indonesian-linguist/SKILL.md').replace(/\r\n/g, '\n');
-  assert.equal(pluginSkill, rootSkill, 'skills/indonesian-linguist/SKILL.md drifted from root SKILL.md');
+test('single-skill architecture: skills/indonesian-linguist/SKILL.md is the sole canonical SKILL.md', () => {
+  assert.ok(
+    !fs.existsSync(path.join(root, 'SKILL.md')),
+    'Root SKILL.md must not exist; skills/indonesian-linguist/SKILL.md is the sole canonical entry',
+  );
+  const pluginSkillPath = path.join(root, 'skills', SKILL_NAME, 'SKILL.md');
+  assert.ok(fs.existsSync(pluginSkillPath), 'skills/indonesian-linguist/SKILL.md must exist');
+  assert.ok(
+    !fs.lstatSync(pluginSkillPath).isSymbolicLink(),
+    'skills/indonesian-linguist/SKILL.md must be a real file, not a symlink',
+  );
 
   // Ensure only ONE skill folder exists under skills/ so user only ever sees /indonesian-linguist
   const skillDirs = fs
@@ -92,7 +99,7 @@ test('single-skill architecture: skills/indonesian-linguist/SKILL.md matches roo
 });
 
 test('SKILL.md has English main description with bilingual trigger tokens', () => {
-  const content = read('SKILL.md');
+  const content = read('skills/indonesian-linguist/SKILL.md');
   assert.match(content, /^---\nname:\s*indonesian-linguist\n/m);
   assert.match(content, /Expert Bahasa Indonesia language, writing, translation, and software localization/);
   assert.match(content, /terjemahkan/);
@@ -101,10 +108,10 @@ test('SKILL.md has English main description with bilingual trigger tokens', () =
 });
 
 test('AGENTS.md and SKILL.md contain all load-bearing linguistic invariants', () => {
-  const skillText = read('SKILL.md');
+  const skillText = read('skills/indonesian-linguist/SKILL.md');
   const agentsText = read('AGENTS.md');
   for (const phrase of LOAD_BEARING_INVARIANTS) {
-    assert.ok(skillText.includes(phrase), `SKILL.md missing invariant: "${phrase}"`);
+    assert.ok(skillText.includes(phrase), `skills/indonesian-linguist/SKILL.md missing invariant: "${phrase}"`);
     assert.ok(agentsText.includes(phrase), `AGENTS.md missing invariant: "${phrase}"`);
   }
 });
@@ -602,7 +609,7 @@ test('openai.yaml regex matches strictly on single line without backtracking ove
 
 test('all markdown files have balanced code fences and zero unfinished TODO/TBD/FIXME markers', () => {
   const mdFiles = [
-    'SKILL.md',
+    'skills/indonesian-linguist/SKILL.md',
     'AGENTS.md',
     'README.md',
     'CONTRIBUTING.md',
@@ -632,13 +639,13 @@ test('all markdown files have balanced code fences and zero unfinished TODO/TBD/
 });
 
 test('SKILL.md body fits well within Antigravity 24,000-byte skill load limit (EGM standard)', () => {
-  const parts = read('SKILL.md').split('---');
-  assert.ok(parts.length >= 3, 'SKILL.md must contain YAML frontmatter');
+  const parts = read('skills/indonesian-linguist/SKILL.md').split('---');
+  assert.ok(parts.length >= 3, 'skills/indonesian-linguist/SKILL.md must contain YAML frontmatter');
   const body = parts.slice(2).join('---').trim();
   const byteSize = Buffer.byteLength(body, 'utf8');
   assert.ok(
     byteSize <= 24000,
-    `SKILL.md body (${byteSize} bytes) exceeds Antigravity 24,000-byte load limit`,
+    `skills/indonesian-linguist/SKILL.md body (${byteSize} bytes) exceeds Antigravity 24,000-byte load limit`,
   );
 });
 
@@ -699,7 +706,6 @@ test('.gitignore blocks secrets, local IDE configs, and local agent state while 
   }
 
   const mustTrack = [
-    'SKILL.md',
     'AGENTS.md',
     'plugin.json',
     'gemini-extension.json',

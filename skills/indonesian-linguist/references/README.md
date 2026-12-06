@@ -2,7 +2,7 @@
 
 ## Overview
 
-Houses the progressive-disclosure linguistic reference modules loaded on demand by [`SKILL.md`](../SKILL.md). Each module isolates a specific problem domain so AI agents load only the context required for the active task.
+Houses the progressive-disclosure linguistic reference modules loaded on demand by `SKILL.md` (`skills/indonesian-linguist/SKILL.md`). Each module isolates a specific problem domain so AI agents load only the context required for the active task.
 
 ## Subdirectories & Modules
 

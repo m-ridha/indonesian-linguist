@@ -31,7 +31,7 @@ You can open a **Pull Request directly** (without a prior issue) for:
 ### Track 2: New Domain Glossary, Core Invariant, or Architectural Change (`> 100` Lines or `>= 3` Core Files)
 If you want to:
 - Add a **brand-new domain or subculture glossary** under `references/domains/<domain-name>.md` (e.g., `fintech-and-banking.md`, `gaming-and-esports.md`, `ecommerce-and-logistics.md`),
-- Modify the non-negotiable linguistic invariants in [`SKILL.md`](SKILL.md) or the always-on ruleset in [`AGENTS.md`](AGENTS.md), or
+- Modify the non-negotiable linguistic invariants in [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-linguist/SKILL.md) or the always-on ruleset in [`AGENTS.md`](AGENTS.md), or
 - Change multi-agent plugin manifests or CLI behavior,
 
 please follow our two-stage alignment workflow:
@@ -63,13 +63,13 @@ Every linguistic or localization rule added to this repository must be backed by
    ```
 
 2. **Keep Root and Plugin Assets Synchronized**:
-   If you edit the root [`SKILL.md`](SKILL.md), [`references/`](references/), or [`scripts/`](scripts/), always sync the plugin mirror before committing:
+   If you edit [`references/`](references/) or [`scripts/`](scripts/), always sync the plugin mirror before committing:
 
    ```bash
    npm run sync
    ```
 
-   *(The `npm run sync` script copies all files under `scripts/` except `scripts/sync-skill.js` — including any git-ignored files — along with `SKILL.md` and `references/`, into `skills/indonesian-linguist/`. Our automated test suite in [`tests/manifests.test.js`](tests/manifests.test.js) detects missing or changed plugin copies of current non-ignored root files, but does not detect plugin-only files left behind after a root file is deleted or renamed. It also fails if `SKILL.md` exceeds Antigravity's 24,000-byte load limit.)*
+   *(The `npm run sync` script copies all files under `scripts/` except `scripts/sync-skill.js` — including any git-ignored files — along with `references/`, into `skills/indonesian-linguist/`, leaving [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-linguist/SKILL.md) as the sole canonical `SKILL.md`. Our automated test suite in [`tests/manifests.test.js`](tests/manifests.test.js) detects missing or changed plugin copies of current non-ignored root files, and also fails if root `SKILL.md` exists or if `skills/indonesian-linguist/SKILL.md` exceeds Antigravity's 24,000-byte load limit.)*
 3. **Run Offline Verification & Self-Audit**:
    Run the zero-dependency test suite and deterministic auditor locally (detailed guidelines in [`docs/testing.md`](docs/testing.md)):
 

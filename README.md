@@ -14,7 +14,7 @@
   <a href="#why-indonesian-linguist-exists">Why It Exists</a> &ensp;·&ensp;
   <a href="#how-it-works-single-skill--progressive-disclosure">How It Works</a> &ensp;·&ensp;
   <a href="#installation">Installation</a> &ensp;·&ensp;
-  <a href="SKILL.md">Skill Guide</a> &ensp;·&ensp;
+  <a href="skills/indonesian-linguist/SKILL.md">Skill Guide</a> &ensp;·&ensp;
   <a href="https://github.com/m-ridha/indonesian-linguist">GitHub</a>
 </p>
 
@@ -133,7 +133,7 @@ More real-world comparisons in [`examples/i18n-and-ui-localization.md`](examples
 
 You only ever install or invoke **one skill**: `/indonesian-linguist` (or let your agent trigger it automatically whenever Indonesian is involved).
 
-When activated, [`SKILL.md`](SKILL.md) enforces the core invariants and loads **only** the reference modules your task requires:
+When activated, [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-linguist/SKILL.md) enforces the core invariants and loads **only** the reference modules your task requires:
 
 ```text
 1. Identify Task & Register → Lock pronoun (Anda vs. kamu/-mu vs. implicit) & formality level
@@ -144,7 +144,7 @@ When activated, [`SKILL.md`](SKILL.md) enforces the core invariants and loads **
 
 | File / Directory | Purpose |
 | --- | --- |
-| [`SKILL.md`](SKILL.md) | Canonical single skill (`/indonesian-linguist`): core rules, fast routing table, and verification checklist. |
+| [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-linguist/SKILL.md) | Canonical single skill (`/indonesian-linguist`): core rules, fast routing table, and verification checklist. |
 | [`AGENTS.md`](AGENTS.md) | Compact always-on ruleset for agents that auto-load project rules from the repo root. |
 | [`references/ui-localization-and-polysemy.md`](references/ui-localization-and-polysemy.md) | 60 isolated UI verb/noun polysemy resolutions, button imperatives, form antecedents, inanimate pronoun bans, and singular `they` resolution. |
 | [`references/ui-compaction-and-microcopy.md`](references/ui-compaction-and-microcopy.md) | Segmented pill lexical compaction, banned SMS slang (`yg`, `dgn`, `utk`), error states, empty states, and modals. |
@@ -161,6 +161,14 @@ When activated, [`SKILL.md`](SKILL.md) enforces the core invariants and loads **
 
 ## Installation
 
+### Skills CLI (`npx skills add`)
+
+Install directly into your preferred coding agent via [skills.sh](https://skills.sh):
+
+```bash
+npx skills add m-ridha/indonesian-linguist
+```
+
 ### Antigravity (IDE & `agy` CLI) / Gemini CLI
 
 Install as an extension:
@@ -171,11 +179,7 @@ agy plugin install https://github.com/m-ridha/indonesian-linguist
 gemini extensions install https://github.com/m-ridha/indonesian-linguist
 ```
 
-Or clone directly into your global Antigravity skills directory:
-
-```bash
-git clone https://github.com/m-ridha/indonesian-linguist.git "$HOME/.gemini/config/skills/indonesian-linguist"
-```
+Or install only the self-contained skill folder via `npx skills add m-ridha/indonesian-linguist` (or copy `skills/indonesian-linguist/` into `"$HOME/.gemini/config/skills/indonesian-linguist"`).
 
 ### Claude Code
 
@@ -186,12 +190,7 @@ Add the plugin marketplace and install inside Claude Code:
 /plugin install indonesian-linguist@indonesian-linguist
 ```
 
-Or clone directly into `.claude/skills/`:
-
-```bash
-mkdir -p ~/.claude/skills
-git clone https://github.com/m-ridha/indonesian-linguist.git ~/.claude/skills/indonesian-linguist
-```
+Or install via `npx skills add m-ridha/indonesian-linguist` (or copy `skills/indonesian-linguist/` into `~/.claude/skills/indonesian-linguist`).
 
 ### OpenAI Codex & OpenCode
 
@@ -202,12 +201,7 @@ codex plugin marketplace add m-ridha/indonesian-linguist
 codex plugin add indonesian-linguist@indonesian-linguist
 ```
 
-Or clone globally into `~/.agents/skills/` (discovered by both Codex and OpenCode):
-
-```bash
-mkdir -p "$HOME/.agents/skills"
-git clone https://github.com/m-ridha/indonesian-linguist.git "$HOME/.agents/skills/indonesian-linguist"
-```
+Or install globally into `~/.agents/skills/` via `npx skills add m-ridha/indonesian-linguist` (or copy `skills/indonesian-linguist/` into `"$HOME/.agents/skills/indonesian-linguist"`).
 
 ### GitHub Copilot CLI
 
@@ -218,7 +212,7 @@ copilot plugin install indonesian-linguist@indonesian-linguist
 
 ### Cursor, Windsurf, Cline, Zed & Generic Agents
 
-Copy [`AGENTS.md`](AGENTS.md) alongside [`SKILL.md`](SKILL.md) and [`references/`](references/README.md) into your project root so relative references resolve (or use `.windsurf/rules/` or `.clinerules/`; for Cursor, keep `AGENTS.md` at the project root or use a `.mdc` rule in `.cursor/rules/`). See [`docs/agent-portability.md`](docs/agent-portability.md) for the full adapter matrix.
+Copy [`AGENTS.md`](AGENTS.md) alongside [`skills/indonesian-linguist/`](skills/indonesian-linguist/SKILL.md) into your project root (or `.windsurf/rules/` / `.clinerules/`; for Cursor, keep `AGENTS.md` at the project root or use a `.mdc` rule in `.cursor/rules/`). See [`docs/agent-portability.md`](docs/agent-portability.md) for the full adapter matrix.
 
 ---
 

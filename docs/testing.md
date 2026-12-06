@@ -21,10 +21,10 @@ Testing is divided into three distinct automated layers:
 ### `tests/manifests.test.js`
 Smoke tests modeled on Ponytail and EGM multi-agent packaging:
 - **Manifest Version Parity**: Enforces that `package.json`, `plugin.json`, `gemini-extension.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.github/plugin/plugin.json` share the identical SemVer string.
-- **Single-Skill Synchronization**: Asserts that root `SKILL.md` is byte-for-byte identical to `skills/indonesian-linguist/SKILL.md`.
-- **Antigravity Byte Limit**: Verifies `SKILL.md` does not exceed 24,000 bytes (Antigravity skill context limit).
+- **Single-Skill Architecture**: Asserts that `skills/indonesian-linguist/SKILL.md` is the sole canonical `SKILL.md` (with no root `SKILL.md`) and that `references/` + `scripts/` match the plugin mirror byte-for-byte.
+- **Antigravity Byte Limit**: Verifies `skills/indonesian-linguist/SKILL.md` does not exceed 24,000 bytes (Antigravity skill context limit).
 - **Broken Link Detection**: Scans all relative Markdown links across documentation, references, and manifests to ensure every target file exists on disk.
-- **Load-Bearing Invariants**: Validates that core linguistic rules (`"Baku tak mesti kaku"`, `"Sesuai input"`, `"Hapus penilaian"`, `"Minggu beruntun"`, `"hiruk pikuk"`, `"silakan"`) are documented in both `SKILL.md` and `AGENTS.md`.
+- **Load-Bearing Invariants**: Validates that core linguistic rules (`"Baku tak mesti kaku"`, `"Sesuai input"`, `"Hapus penilaian"`, `"Minggu beruntun"`, `"hiruk pikuk"`, `"silakan"`) are documented in both `skills/indonesian-linguist/SKILL.md` and `AGENTS.md`.
 - **Agent Marketplace Metadata**: Verifies `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json` schemas.
 
 ### `tests/audit-id.test.js`
@@ -71,4 +71,4 @@ When adding a new linguistic rule, domain term, or auditor fix:
 2. **Implement the Rule**:
    - Update `scripts/audit-id.js` (e.g. `NON_STANDARD_WORDS`, `KNOWN_CALQUE_TRAPS`, or `RETAINED_LOANWORD_PATTERNS`).
 3. **Synchronize Derived Assets & Verify Zero Regressions**:
-   - Run `npm run build:space && npm run sync` whenever `scripts/`, `references/`, or `SKILL.md` changes, then run `npm test` to verify all existing and new tests pass.
+   - Run `npm run build:space && npm run sync` whenever `scripts/` or `references/` changes, then run `npm test` to verify all existing and new tests pass.

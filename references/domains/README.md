@@ -38,4 +38,4 @@ To expand `indonesian-linguist` for a new industry or subculture (e.g., `logisti
    - **Semantic Field Disambiguations** (terms whose translation changes by context or capitalization).
    - **Domain Idioms & Phrasal Verbs**.
    - **Tone & Persona Guidelines** (e.g., `Anda` vs. `kamu / -mu`).
-3. Register the new file in the routing table in root [`SKILL.md`](../../SKILL.md) and run `npm test` to verify all links.
+3. Register the new file in the routing table in `skills/indonesian-linguist/SKILL.md` and run `npm test` to verify all links.

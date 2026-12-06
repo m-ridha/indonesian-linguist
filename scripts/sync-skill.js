@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Synchronize root canonical assets (SKILL.md, references/, scripts/)
+ * Synchronize root canonical assets (references/, scripts/)
  * into skills/indonesian-linguist/ for standalone agent environments (Codex, Claude, etc.)
  */
 
@@ -55,13 +55,10 @@ function syncDir(srcDir, destDir, ignoreFiles = []) {
   }
 }
 
-// 1. Sync SKILL.md
-syncFile(path.join(root, 'SKILL.md'), path.join(targetSkillDir, 'SKILL.md'));
-
-// 2. Sync references/
+// 1. Sync references/
 syncDir(path.join(root, 'references'), path.join(targetSkillDir, 'references'));
 
-// 3. Sync scripts/ (omit repo-maintenance scripts like sync-skill.js)
+// 2. Sync scripts/ (omit repo-maintenance scripts like sync-skill.js)
 syncDir(path.join(root, 'scripts'), path.join(targetSkillDir, 'scripts'), ['sync-skill.js']);
 
-console.log('✓ Synchronized SKILL.md, references/, and scripts/ into skills/indonesian-linguist/');
+console.log('✓ Synchronized references/ and scripts/ into skills/indonesian-linguist/');
