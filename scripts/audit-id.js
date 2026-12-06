@@ -456,29 +456,22 @@ const KNOWN_CALQUE_TRAPS = [
         ) {
           return true;
         }
-        const countMatches = (str, re) => (str.match(re) || []).length;
-        const countSource = (re) => Math.max(
-          countMatches(String(key || ''), re),
-          typeof sourceVal === 'string' ? countMatches(sourceVal, re) : 0,
-        );
+        const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
         if (
-          /\bkeseimbangan\s+(?:pada|di)\s+(?:awal|pembukaan)(?=$|[,.;:!?]|\s+(?:\d|q[1-4]\b|\{|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet|ini|tersebut|Anda|kamu|nasabah|dan|atau|serta|adalah|sebesar|mencapai)\b))/i.test(val) &&
-          countMatches(val, /\bsaldo(?:mu|nya)?\b(?:(?!\b(?:dan|atau|serta|tetapi|namun|keseimbangan)\b)[^,.;:!?]){0,50}\b(?:awal|pembukaan)\b/gi) <
-            countSource(/(?:^|[^a-z0-9])(?:opening|starting)[\s_-]+balance(?=$|[^a-z0-9])/gi)
+          /\bkeseimbangan\s+(?:pada|di)\s+(?:awal|pembukaan)(?:\s+(?:\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|\{[^}]+\}|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet)(?:\s+(?:januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|ini|tersebut|lalu|depan|berikutnya|sebelumnya|\d{4}))?))?(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
+          /(?:^|[^a-z0-9])(?:opening|starting)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)
         ) {
           return true;
         }
         if (
-          /\bkeseimbangan\s+(?:pada|di)\s+(?:akhir|penutupan)(?=$|[,.;:!?]|\s+(?:\d|q[1-4]\b|\{|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet|ini|tersebut|Anda|kamu|nasabah|dan|atau|serta|adalah|sebesar|mencapai)\b))/i.test(val) &&
-          countMatches(val, /\bsaldo(?:mu|nya)?\b(?:(?!\b(?:dan|atau|serta|tetapi|namun|keseimbangan)\b)[^,.;:!?]){0,50}\b(?:akhir|penutupan)\b/gi) <
-            countSource(/(?:^|[^a-z0-9])(?:closing|ending)[\s_-]+balance(?=$|[^a-z0-9])/gi)
+          /\bkeseimbangan\s+(?:pada|di)\s+(?:akhir|penutupan)(?:\s+(?:\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|\{[^}]+\}|(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|rekening|akun|dompet)(?:\s+(?:januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|ini|tersebut|lalu|depan|berikutnya|sebelumnya|\d{4}))?))?(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
+          /(?:^|[^a-z0-9])(?:closing|ending)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)
         ) {
           return true;
         }
         if (
           /\bkeseimbangan\s+saat\s+ini(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
-          countMatches(val, /\bsaldo(?:mu|nya)?\b(?:(?!\b(?:dan|atau|serta|tetapi|namun|keseimbangan)\b)[^,.;:!?]){0,50}\bsaat\s+ini\b/gi) <
-            countSource(/(?:^|[^a-z0-9])current[\s_-]+balance(?=$|[^a-z0-9])/gi)
+          /(?:^|[^a-z0-9])current[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)
         ) {
           return true;
         }
