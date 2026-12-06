@@ -2097,6 +2097,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Account balance': 'Saldo rekening',
     'Account balance and work-life balance': 'Saldo rekening dan keseimbangan hidup',
     'Account balance and work-life balance tips': 'Saldo rekening dan keseimbangan antara pekerjaan dan kehidupan',
+    'Account balance and current work-life balance': 'Saldo rekening dan keseimbangan saat ini antara pekerjaan dan kehidupan',
     'Interest rate': 'Suku bunga',
     'Interest rate offers tailored to your interests.': 'Penawaran suku bunga sesuai minat Anda.',
     'Lower interest rates increase investor interest': 'Suku bunga yang lebih rendah meningkatkan minat investor.',
@@ -2107,6 +2108,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Dispute resolution for payment settlement': 'Penyelesaian sengketa terkait penyelesaian transaksi pembayaran',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian transaksi',
     'Review payment settlement and dispute resolution for merchant payments': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa pembayaran merchant',
+    'Review payment settlement and daily resolution of disputes': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa harian',
     'Maturity date': 'Tanggal jatuh tempo',
     'Dividend yield': 'Imbal hasil dividen',
     'Bank run': 'Penarikan dana massal',
@@ -2126,9 +2128,10 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Payment settlement and merchant settlement': 'Penyelesaian transaksi dan penyelesaian sengketa merchant',
     'Review payment settlement, merchant settlement, and a dispute': 'Tinjau penyelesaian transaksi, penyelesaian sengketa merchant, dan sengketa',
     'Review payment settlement, daily settlement, and a dispute': 'Tinjau penyelesaian transaksi, penyelesaian sengketa harian, dan sengketa',
+    'Review payment settlement and dispute resolution for users before merchant settlement': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa pengguna sebelum penyelesaian sengketa merchant',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian sengketa',
   };
-  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 8);
+  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 9);
 
   // Non-financial contexts must NOT be falsely flagged
   const nonFinancialCatalog = {

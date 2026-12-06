@@ -448,9 +448,13 @@ const KNOWN_CALQUE_TRAPS = [
   {
     keyMatch: /(?:^|[^a-z0-9])(?:(?:account|available|current|remaining|opening|closing|ending|starting|total|wallet|cash|savings?|credit|debit|ledger|statement|e[\s_-]?wallet|card|loan|principal|minimum)[\s_-]+balance|balance[\s_-]+(?:inquiry|check|history|transfer|due|remaining|summary|limit))(?=$|[^a-z0-9])/i,
     badVal: {
-      /** @param {string} val */
-      test(val) {
-        if (/\bkeseimbangan\s+(?:akun|rekening|dompet|e-?wallet|saldo|kas|uang|tabungan|giro|deposito|kartu|pinjaman|pokok|kredit|debit|tersedia|efektif|tercatat|pembukuan|saat\s+ini|tersisa|berjalan|akhir|awal|pembukaan|penutupan|total|minimum|mengendap|utama)\b/i.test(val)) {
+      /** @param {string} val @param {string} [key] @param {unknown} [sourceVal] */
+      test(val, key, sourceVal) {
+        if (/\bkeseimbangan\s+(?:akun|rekening|dompet|e-?wallet|saldo|kas|uang|tabungan|giro|deposito|kartu|pinjaman|pokok|kredit|debit|tersedia|efektif|tercatat|pembukuan|tersisa|berjalan|akhir|awal|pembukaan|penutupan|total|minimum|mengendap|utama)\b/i.test(val)) {
+          return true;
+        }
+        const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
+        if (/\bkeseimbangan\s+saat\s+ini\b/i.test(val) && /(?:^|[^a-z0-9])current[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)) {
           return true;
         }
         return /\bkeseimbangan\b/i.test(val) && !/\bsaldo\b/i.test(val);
@@ -508,7 +512,7 @@ const KNOWN_CALQUE_TRAPS = [
         for (const [idMod, enMod] of pairs) {
           if (new RegExp(`\\bpenyelesaian\\s+sengketa\\s+${idMod}\\b`, 'i').test(val)) {
             const hasMatchingDispute = new RegExp(
-              `\\b(?:${enMod}s?(?:[\\s_-]+settlement)?[\\s_-]+disputes?|disputes?(?:\\s+resolution)?\\s+(?:for|of|over|on|about|regarding)\\s+(?:(?!(?:and|or|but)\\b)[a-z-]+[\\s_-]+){0,2}${enMod}s?)\\b`,
+              `\\b(?:${enMod}s?(?:[\\s_-]+(?:settlement|resolution[\\s_-]+of))?[\\s_-]+disputes?|disputes?(?:\\s+resolution)?\\s+(?:for|of|over|on|about|regarding)\\s+(?:(?!(?:and|or|but|before|after|while|when|until|unless|during|since|then|than|if|as|for|of|over|on|in|at|by|to|from|with|without|via|into|onto|about|regarding)\\b)[a-z-]+[\\s_-]+){0,2}${enMod}s?)\\b`,
               'i',
             ).test(sourceText);
             if (!hasMatchingDispute) return true;
