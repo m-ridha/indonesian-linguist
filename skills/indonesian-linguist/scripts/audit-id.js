@@ -457,7 +457,7 @@ const KNOWN_CALQUE_TRAPS = [
         if (
           /\bkeseimbangan\s+saat\s+ini\b/i.test(val) &&
           /(?:^|[^a-z0-9])current[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText) &&
-          !/\bsaldo\s+(?:saat\s+ini|tercatat|pembukuan|berjalan)\b/i.test(val)
+          !/\bsaldo(?:\s+(?:akun|rekening|dompet|tabungan|kartu|kas|e-?wallet|giro))?\s+saat\s+ini\b/i.test(val)
         ) {
           return true;
         }

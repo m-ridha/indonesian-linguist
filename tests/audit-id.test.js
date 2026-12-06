@@ -2099,6 +2099,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Account balance and work-life balance tips': 'Saldo rekening dan keseimbangan antara pekerjaan dan kehidupan',
     'Account balance and current work-life balance': 'Saldo rekening dan keseimbangan saat ini antara pekerjaan dan kehidupan',
     'Current balance and current work-life balance': 'Saldo saat ini dan keseimbangan saat ini antara pekerjaan dan kehidupan',
+    'Current balance for your account and current work-life balance': 'Saldo rekening saat ini dan keseimbangan saat ini antara pekerjaan dan kehidupan',
     'Interest rate': 'Suku bunga',
     'Interest rate offers tailored to your interests.': 'Penawaran suku bunga sesuai minat Anda.',
     'Lower interest rates increase investor interest': 'Suku bunga yang lebih rendah meningkatkan minat investor.',
@@ -2124,6 +2125,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
   const mixedCompoundCalques = {
     'Account balance and wallet balance': 'Saldo rekening dan keseimbangan dompet',
     'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini',
+    'Ledger balance and current balance': 'Saldo pembukuan dan keseimbangan saat ini',
     'Base interest rate and annual interest rate': 'Suku bunga dasar dan tingkat minat tahunan',
     'Loan interest and interest earned': 'Bunga pinjaman dan minat yang diperoleh',
     'Payment settlement and merchant settlement': 'Penyelesaian transaksi dan penyelesaian sengketa merchant',
@@ -2132,7 +2134,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Review payment settlement and dispute resolution for users before merchant settlement': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa pengguna sebelum penyelesaian sengketa merchant',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian sengketa',
   };
-  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 9);
+  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 10);
 
   // Non-financial contexts must NOT be falsely flagged
   const nonFinancialCatalog = {
