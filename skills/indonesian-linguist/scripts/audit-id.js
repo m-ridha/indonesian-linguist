@@ -41,6 +41,13 @@ const NON_STANDARD_WORDS = [
   { regex: /\bapotik\b/i, fix: 'apotek' },
   { regex: /\bnafas\b/i, fix: 'napas' },
   { regex: /\bcidera\b/i, fix: 'cedera' },
+  { regex: /\bmaterai\b/i, fix: 'meterai' },
+  { regex: /\bkwitansi\b/i, fix: 'kuitansi' },
+  { regex: /\bmilyard?\b/i, fix: 'miliar' },
+  { regex: /\btrilyun\b/i, fix: 'triliun' },
+  { regex: /\bprosentase\b/i, fix: 'persentase' },
+  { regex: /\bpinalti\b/i, fix: 'penalti' },
+  { regex: /\bdebet\b/i, fix: 'debit' },
   { regex: /\b(gym|coach|trainer|streak|workout|endpoint|webhook|commit|passkey|link|app|file)(ku|mu|nya)\b/i, fix: 'hyphenated foreign clitic (e.g. gym-mu, trainer-mu, commit-nya)' },
   { regex: /\b(di)(deploy|build|render)\b/i, fix: 'di-deploy / di-build / di-render' },
 ];
@@ -438,6 +445,137 @@ const KNOWN_CALQUE_TRAPS = [
     badVal: /\bMereka\s+melihat\b/i,
     fix: 'Dia melihat / Trainer melihat',
   },
+  {
+    keyMatch: /(?:^|[^a-z0-9])(?:(?:account|available|current|remaining|opening|closing|ending|starting|total|wallet|cash|savings?|credit|debit|ledger|statement|e[\s_-]?wallet|card|loan|principal|minimum)[\s_-]+balance|balance[\s_-]+(?:inquiry|check|history|transfer|due|remaining|summary|limit))(?=$|[^a-z0-9])/i,
+    badVal: {
+      /** @param {string} val @param {string} [key] @param {unknown} [sourceVal] */
+      test(val, key, sourceVal) {
+        if (
+          /\bkeseimbangan\s+(?:tersedia|efektif|tercatat|pembukuan|tersisa|berjalan|akhir|awal|pembukaan|penutupan|total|minimum|mengendap|utama)\b/i.test(val) ||
+          /\bkeseimbangan(?:\s+saat\s+ini)?(?:\s+(?:untuk|pada|di|dari))?\s+(?:akun|rekening|dompet|e-?wallet|saldo|kas|uang|tabungan|giro|deposito|kartu|pinjaman|pokok|kredit|debit)\b/i.test(val)
+        ) {
+          return true;
+        }
+        const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
+        if (
+          /\bkeseimbangan\s+(?:pada|di)\s+(?:awal|pembukaan)(?:\s+(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|rekening|akun|dompet|fiskal|buku|kalender|akuntansi|pajak|anggaran|berjalan|penagihan|kerja|ini|tersebut|lalu|depan|berikutnya|sebelumnya|pertama|kedua|ketiga|keempat|terakhir|ke-\d+|\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|\{[^}\s]+\}))*(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
+          /(?:^|[^a-z0-9])(?:opening|starting)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)
+        ) {
+          return true;
+        }
+        if (
+          /\bkeseimbangan\s+(?:pada|di)\s+(?:akhir|penutupan)(?:\s+(?:bulan|hari|minggu|tahun|periode|siklus|tagihan|pembukuan|laporan|kuartal|semester|rekening|akun|dompet|fiskal|buku|kalender|akuntansi|pajak|anggaran|berjalan|penagihan|kerja|ini|tersebut|lalu|depan|berikutnya|sebelumnya|pertama|kedua|ketiga|keempat|terakhir|ke-\d+|\d{1,4}(?:[/-]\d{1,4})*|q[1-4]|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|\{[^}\s]+\}))*(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
+          /(?:^|[^a-z0-9])(?:closing|ending)[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)
+        ) {
+          return true;
+        }
+        if (
+          /\bkeseimbangan\s+saat\s+ini(?:\s+(?:Anda|kamu|nasabah))?(?=$|[,.;:!?]|\s+(?:dan|atau|serta|adalah|sebesar|mencapai)\b)/i.test(val) &&
+          /(?:^|[^a-z0-9])current[\s_-]+balance(?=$|[^a-z0-9])/i.test(sourceText)
+        ) {
+          return true;
+        }
+        return /\bkeseimbangan\b/i.test(val) && !/\bsaldo\b/i.test(val);
+      },
+    },
+    fix: 'Saldo / Saldo rekening',
+  },
+  {
+    keyMatch: /(?:^|[^a-z0-9])(?:interest[\s_-]+(?:rates?|earned|paid|income|expense|payment|accrued)|(?:annual|monthly|daily|compound|simple|accrued|loan|deposit|savings?|fixed|floating|effective|flat)[\s_-]+interest)(?=$|[^a-z0-9])/i,
+    badVal: {
+      /** @param {string} val */
+      test(val) {
+        if (/\b(?:(?:tingkat|suku)\s+minat|minat\s+(?:tahunan|bulanan|harian|majemuk|pinjaman|deposito|tabungan|kredit|efektif|tetap|mengambang|flat|(?:yang\s+)?(?:diperoleh|dibayar(?:kan)?|berjalan|terutang|terakumulasi)))\b/i.test(val)) {
+          return true;
+        }
+        return /\bminat\b/i.test(val) && !/\bbunga\b/i.test(val);
+      },
+    },
+    fix: 'Bunga / Suku bunga',
+  },
+  {
+    keyMatch: /(?:^|[^a-z0-9])(?:(?:loan|debt|investment|mortgage)[\s_-]+principal|principal[\s_-]+(?:amount|balance|repayment|payment))(?=$|[^a-z0-9])/i,
+    badVal: /\b(?:kepala\s+sekolah|prinsipal)\b/i,
+    fix: 'Pokok (pinjaman / investasi)',
+  },
+  {
+    keyMatch: /(?:^|[^a-z0-9])(?:(?:payment|merchant|transaction|fund|daily|auto|instant|batch|bank|clearing)[\s_-]+settlement|settlement[\s_-]+(?:account|batch|cycle|payout))(?=$|[^a-z0-9])/i,
+    badVal: {
+      /** @param {string} val @param {string} [key] @param {unknown} [sourceVal] */
+      test(val, key, sourceVal) {
+        if (/\b(?:pemukiman|permukiman)\b/i.test(val)) return true;
+        if (!/\bpenyelesaian\s+sengketa\b/i.test(val)) return false;
+        const sourceText = `${String(key || '')} ${typeof sourceVal === 'string' ? sourceVal : ''}`;
+        const sourceWithoutSettlementDispute = sourceText.replace(/\bsettlement[\s_-]+disputes?\b/gi, '');
+        if (!/(?:^|[^a-z0-9])(?:(?:payment|merchant|transaction|fund|daily|auto|instant|batch|bank|clearing)[\s_-]+settlement|settlement[\s_-]+(?:account|batch|cycle|payout))(?=$|[^a-z0-9])/i.test(sourceWithoutSettlementDispute)) {
+          return false;
+        }
+        const hasValidSettlement = /\b(?:penyelesaian\s+(?:transaksi|pembayaran)|settlement|dana\s+masuk)\b/i.test(val);
+        if (!hasValidSettlement) return true;
+        const pairs = [
+          ['pembayaran', 'payment'],
+          ['transaksi', 'transaction'],
+          ['merchant', 'merchant'],
+          ['dana', 'fund'],
+          ['bank', 'bank'],
+          ['kliring', 'clearing'],
+          ['harian', 'daily'],
+          ['otomatis', 'auto(?:matic)?'],
+          ['instan', 'instant'],
+          ['batch', 'batch'],
+          ['rekening', 'account'],
+          ['siklus', 'cycle'],
+          ['pencairan', 'payout'],
+        ];
+        for (const [idMod, enMod] of pairs) {
+          if (new RegExp(`\\bpenyelesaian\\s+sengketa\\s+${idMod}\\b`, 'i').test(val)) {
+            const hasMatchingDispute = new RegExp(
+              `\\b(?:${enMod}s?(?:[\\s_-]+(?:settlement|resolution[\\s_-]+of))?[\\s_-]+disputes?|disputes?(?:\\s+resolution)?\\s+(?:for|of|over|on|about|regarding)\\s+(?:(?!(?:and|or|but|before|after|while|when|until|unless|during|since|then|than|if|as|for|of|over|on|in|at|by|to|from|with|without|via|into|onto|about|regarding)(?![a-z-]))[a-z-]+[\\s_-]+){0,2}${enMod}s?)\\b`,
+              'i',
+            ).test(sourceText);
+            if (!hasMatchingDispute) return true;
+          }
+        }
+        return !/\bdisputes?\b/i.test(sourceText);
+      },
+    },
+    fix: 'Penyelesaian transaksi (Settlement) / Dana masuk',
+  },
+  {
+    keyMatch: /(?:^|[^a-z0-9])(?:maturity[\s_-]+(?:date|value|amount|instruction|period)|(?:deposit|bond|loan|time[\s_-]+deposit)[\s_-]+maturity|(?:at|upon)[\s_-]+maturity)(?=$|[^a-z0-9])/i,
+    badVal: /\b(?:tanggal\s+)?kedewasaan\b/i,
+    fix: 'Jatuh tempo / Tanggal jatuh tempo',
+  },
+  {
+    keyMatch: /(?:^|[^a-z0-9])(?:(?:dividend|bond|annualized|investment|coupon|portfolio|fund|treasury|deposit|fixed[\s_-]+income)[\s_-]+yield|yield[\s_-]+to[\s_-]+maturity)(?=$|[^a-z0-9])/i,
+    badVal: /\b(?:menyerah|hasil\s+panen)\b/i,
+    fix: 'Imbal hasil (Yield)',
+  },
+  {
+    keyMatch: /(?:^|[^a-z0-9])chargebacks?(?=$|[^a-z0-9])/i,
+    badVal: /\bbiaya\s+kembali\b/i,
+    fix: 'Sanggahan transaksi (chargeback)',
+  },
+  {
+    keyMatch: /(?:^|[^a-z0-9])bank[\s_-]+run(?=$|[^a-z0-9])/i,
+    badVal: /\blari\s+bank\b/i,
+    fix: 'Penarikan dana massal (rush money)',
+  },
+  {
+    keyMatch: /(?:^|[^a-z0-9])payroll[\s_-]+run(?=$|[^a-z0-9])/i,
+    badVal: /\blari\s+gaji\b/i,
+    fix: 'Proses penggajian',
+  },
+  {
+    keyMatch: /(?:^|[^a-z0-9])top[\s_-]?up(?=$|[^a-z0-9])/i,
+    badVal: /\bisi\s+atas\b/i,
+    fix: 'Top up / Isi saldo',
+  },
+  {
+    keyMatch: /(?:^|[^a-z0-9])cashback(?=$|[^a-z0-9])/i,
+    badVal: /\buang\s+kembali\b/i,
+    fix: 'Cashback',
+  },
 ];
 
 // Full-string anchored patterns for complete retained loanwords, exercise names, Latin muscle names,
@@ -448,6 +586,7 @@ const RETAINED_LOANWORD_PATTERNS = [
   /^(?:serratus anterior|latissimus dorsi|sternocleidomastoid|pectoralis(?:\s+major|\s+minor)?|gluteus(?:\s+maximus|\s+medius)?|gastrocnemius)$/i,
   /^(?:Face ID(?:\s*\/\s*Touch ID)?|Touch ID|iCloud Keychain|Google Password Manager|Health Connect|Apple Health|Apple Watch|Digital Crown|Dynamic Island|Google Play(?:\s+Store)?|App Store|Cloudflare Access|SatuSehat|Mobile JKN)$/i,
   /^(?:USG|CT Scan|MRI|EKG|Pap smear|Biopsi|Endoskopi|Kolonoskopi|Infus|Kateter|Ventilator)$/i,
+  /^(?:QRIS|BI-FAST|SNAP|GPN|SLIK|RDN|LPBBTI|Paylater|Cashback|Top[- ]?up|Virtual Account(?:\s*\(VA\))?|Mobile Banking|Internet Banking|e-?Wallet|e-?Money|Chargeback)$/i,
   /^(?:API key|endpoint|reverse proxy|source code|webhook)$/i,
   /^(?:Bahasa Indonesia(?:\s*\([A-Za-z0-9_-]+\))?|Bahasa Melayu(?:\s*\([A-Za-z0-9_-]+\))?|English(?:\s*\([A-Za-z0-9_-]+\))?|[a-z]{2}(?:[-_][A-Z]{2,4})?)$/i,
 ];
