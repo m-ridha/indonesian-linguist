@@ -70,3 +70,23 @@ Every rule, blacklist, and disambiguation in `indonesian-linguist` is grounded i
    - Operational guidelines establishing tiered healthcare facility and referral terminology: *Fasilitas Kesehatan Tingkat Pertama (FKTP)*, *Fasilitas Kesehatan Rujukan Tingkat Lanjutan (FKRTL)*, *Surat Rujukan*, and *Mobile JKN*.
 4. **Standar Nasional Akreditasi Rumah Sakit (SNARS)**:
    - Establishes clinical governance and hospital documentation standards: *Dokter Penanggung Jawab Pelayanan (DPJP)*, *Ringkasan Pulang (Discharge Summary)* / *Resume Medis*, and *Persetujuan Tindakan Kedokteran (Informed Consent)*.
+
+---
+
+## 6. Indonesian Financial, Banking & Digital Payment Authorities
+
+1. **Undang-Undang Nomor 4 Tahun 2023 tentang Pengembangan dan Penguatan Sektor Keuangan (UU P2SK)**:
+   - Establishes the statutory umbrella for Indonesia's financial sector reform, codifying *Inovasi Teknologi Sektor Keuangan (ITSK)* and statutory consumer protection terminology (*pelindungan konsumen*).
+2. **Bank Indonesia (BI)**:
+   - *Peraturan Bank Indonesia (PBI) No. 22/23/PBI/2020 tentang Sistem Pembayaran* & *PBI No. 23/6/PBI/2021 tentang Penyedia Jasa Pembayaran (PJP)*: Establishes activity-based classification for *Penyedia Jasa Pembayaran (PJP)*, *Penyelenggara Infrastruktur Sistem Pembayaran (PIP)*, *Uang Elektronik*, and *Dompet Elektronik*.
+   - National payment rail standards under Blueprint Sistem Pembayaran Indonesia (BSPI): **QRIS** (*Quick Response Code Indonesian Standard*), **BI-FAST**, **BI-RTGS**, **SKNBI**, **GPN** (*Gerbang Pembayaran Nasional*), and **SNAP** (*Standar Nasional Open API Pembayaran*).
+3. **Otoritas Jasa Keuangan (OJK)**:
+   - *POJK No. 40 Tahun 2024 tentang Layanan Pendanaan Bersama Berbasis Teknologi Informasi (LPBBTI)* (replacing POJK No. 10/POJK.05/2022): Codifies *LPBBTI* (P2P lending), *pemberi dana*, and *penerima dana*.
+   - *POJK No. 3 Tahun 2024 tentang Penyelenggaraan Inovasi Teknologi Sektor Keuangan (ITSK)* (replacing POJK No. 13/POJK.02/2018 on IKD): Regulates financial technology innovation and regulatory sandboxes.
+   - *POJK No. 22 Tahun 2023 tentang Pelindungan Konsumen dan Masyarakat di Sektor Jasa Keuangan*: Codifies *Pelaku Usaha Jasa Keuangan (PUJK)* and consumer protection disclosures.
+   - Capital market and credit registry terminology: *Sistem Layanan Informasi Keuangan (SLIK)*, *Rekening Dana Nasabah (RDN)*, *Reksa Dana*, and *Nilai Aktiva Bersih (NAB)*.
+4. **Lembaga Penjamin Simpanan (LPS), PPATK, & LAPS SJK**:
+   - Establish statutory terminology for deposit insurance (*penjaminan simpanan*), anti-money laundering compliance (*Anti Pencucian Uang dan Pencegahan Pendanaan Terorisme / APU-PPT*), and financial dispute resolution (*Lembaga Alternatif Penyelesaian Sengketa Sektor Jasa Keuangan*).
+5. **Indonesian Academic & Industry Fintech Literature**:
+   - School of Information Systems, BINUS University (2019): [Kategori Fintech di Indonesia](https://sis.binus.ac.id/2019/08/05/kategori-fintech-di-indonesia/) (Bank Indonesia's four Indonesian fintech verticals).
+   - Budi Raharjo (Yayasan Prima Agus Teknik / Universitas STEKOM, ISBN 978-623-6141-61-8): *Fintech: Teknologi Finansial Perbankan Digital* (digital banking, contactless payments, remittance, crowdfunding, and P2P lending taxonomy).

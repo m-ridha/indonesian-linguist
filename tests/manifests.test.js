@@ -38,6 +38,7 @@ const REQUIRED_REFERENCES = [
   'references/anti-slop-and-calques.md',
   'references/writing-ux-marketing-seo-academic.md',
   'references/domains/README.md',
+  'references/domains/fintech-and-banking.md',
   'references/domains/fitness-and-gym.md',
   'references/domains/medical-and-healthcare.md',
   'references/domains/tech-and-developer.md',

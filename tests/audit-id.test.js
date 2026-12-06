@@ -18,7 +18,7 @@ const {
   truncateToUtf8ByteLimit,
 } = require('../scripts/audit-id');
 
-for (const brand of ['Apple Health', 'Google Play', 'App Store', 'SatuSehat', 'Mobile JKN']) {
+for (const brand of ['Apple Health', 'Google Play', 'App Store', 'SatuSehat', 'Mobile JKN', 'QRIS', 'BI-FAST', 'Virtual Account']) {
   test(`auditDictionary: documented retained brand ${brand} is exempt only as a complete label`, () => {
     // Lower the threshold so short brands cannot pass merely because of their length.
     assert.deepEqual(auditDictionary({ [brand]: brand }, { minFallbackLength: 1 }), []);
@@ -2050,4 +2050,117 @@ test('auditText & auditDictionary: flag unhyphenated foreign clitics/prefixes an
   // Exempts KBBI-assimilated servermu/emailmu and hyphenated forms, plus non-matching English words
   const cleanProse = 'Buka gym-mu, hubungi trainer-mu, cek servermu atau emailmu, lalu di-deploy apple dan file-nya.';
   assert.deepEqual(auditText(cleanProse), []);
+});
+
+test('auditDictionary: flags fintech, banking, and payment calque traps while exempting non-financial contexts', () => {
+  const badFintechCatalog = {
+    'Account balance': 'Keseimbangan akun',
+    wallet_balance_label: 'Keseimbangan dompet',
+    'Interest rate': 'Tingkat minat tahunan',
+    'Loan principal': 'Kepala sekolah pinjaman',
+    'Principal amount': 'Jumlah prinsipal pinjaman',
+    'Payment settlement': 'Pemukiman pembayaran',
+    'Merchant settlement': 'Penyelesaian sengketa merchant',
+    'Maturity date': 'Tanggal kedewasaan deposito',
+    'Dividend yield': 'Hasil panen dividen',
+    'Bond yield': 'Menyerah obligasi',
+    'Bank run': 'Risiko lari bank',
+    'Payroll run': 'Jadwal lari gaji bulanan',
+    Chargeback: 'Biaya kembali kartu',
+    'Top up': 'Isi atas saldo',
+    Cashback: 'Dapatkan uang kembali 10%',
+  };
+  const findings = auditDictionary(badFintechCatalog);
+  const calqueFindings = findings.filter((f) => f.rule === 'polysemy-calque');
+  assert.equal(calqueFindings.length, 15);
+
+  // Source-aware pairing: opaque key with English source triggers financial calque trap
+  const sourceAwareFindings = auditDictionary(
+    {
+      lbl_bal: 'Keseimbangan rekening Anda',
+      lbl_mat: 'Tanggal kedewasaan obligasi',
+    },
+    {
+      source: {
+        lbl_bal: 'Available balance',
+        lbl_mat: 'Bond maturity date',
+      },
+    },
+  );
+  const sourceCalques = sourceAwareFindings.filter((f) => f.rule === 'polysemy-calque');
+  assert.equal(sourceCalques.length, 2);
+  assert.ok(sourceCalques.some((f) => f.key === 'lbl_bal' && f.message.includes('Saldo / Saldo rekening')));
+  assert.ok(sourceCalques.some((f) => f.key === 'lbl_mat' && f.message.includes('Jatuh tempo / Tanggal jatuh tempo')));
+
+  // Natural Indonesian fintech translations pass cleanly
+  const goodFintechCatalog = {
+    'Account balance': 'Saldo rekening',
+    'Interest rate': 'Suku bunga',
+    'Loan principal': 'Pokok pinjaman',
+    'Payment settlement': 'Penyelesaian transaksi',
+    'Maturity date': 'Tanggal jatuh tempo',
+    'Dividend yield': 'Imbal hasil dividen',
+    'Bank run': 'Penarikan dana massal',
+    'Payroll run': 'Proses penggajian',
+    Chargeback: 'Sanggahan transaksi',
+    'Top up': 'Isi saldo',
+    Cashback: 'Cashback',
+  };
+  assert.deepEqual(auditDictionary(goodFintechCatalog), []);
+
+  // Non-financial contexts must NOT be falsely flagged
+  const nonFinancialCatalog = {
+    Balance: 'Keseimbangan',
+    'White balance': 'Keseimbangan putih',
+    'Work-life balance': 'Keseimbangan hidup',
+    Interest: 'Minat',
+    'School principal': 'Kepala sekolah',
+    'Human settlement': 'Pemukiman manusia',
+    'Dispute settlement': 'Penyelesaian sengketa',
+    'Settlement date': 'Tanggal penyelesaian sengketa',
+    'Emotional maturity': 'Kedewasaan emosional',
+    'Crop yield': 'Hasil panen tanaman',
+    'Annual yield': 'Hasil panen tahunan',
+    'Expected yield': 'Perkiraan hasil panen',
+    'Change returned': 'Uang kembali',
+  };
+  assert.deepEqual(auditDictionary(nonFinancialCatalog), []);
+});
+
+test('auditText / auditDictionary: flags high-frequency fintech kata tidak baku while permitting autodebet', () => {
+  const badText = 'Bayar materai dan simpan kwitansi untuk pinjaman 2 milyar atau 3 milyard atau 1 trilyun dengan prosentase pinalti kartu debet.';
+  const findings = auditText(badText);
+  const spellingFindings = findings.filter((f) => f.rule === 'kata-tidak-baku');
+  assert.equal(spellingFindings.length, 8);
+  assert.ok(spellingFindings.some((f) => f.original === 'materai' && f.replacement === 'meterai'));
+  assert.ok(spellingFindings.some((f) => f.original === 'kwitansi' && f.replacement === 'kuitansi'));
+  assert.ok(spellingFindings.some((f) => f.original === 'milyar' && f.replacement === 'miliar'));
+  assert.ok(spellingFindings.some((f) => f.original === 'milyard' && f.replacement === 'miliar'));
+  assert.ok(spellingFindings.some((f) => f.original === 'trilyun' && f.replacement === 'triliun'));
+  assert.ok(spellingFindings.some((f) => f.original === 'prosentase' && f.replacement === 'persentase'));
+  assert.ok(spellingFindings.some((f) => f.original === 'pinalti' && f.replacement === 'penalti'));
+  assert.ok(spellingFindings.some((f) => f.original === 'debet' && f.replacement === 'debit'));
+
+  const goodText = 'Bayar meterai dan simpan kuitansi untuk pinjaman 2 miliar atau 1 triliun dengan persentase penalti kartu debit dan autodebet.';
+  assert.deepEqual(auditText(goodText), []);
+});
+
+test('auditDictionary: retains Indonesian fintech ecosystem loanwords without exempting surrounding English', () => {
+  const retainedCatalog = {
+    'Virtual Account': 'Virtual Account',
+    'Virtual Account (VA)': 'Virtual Account (VA)',
+    'Internet Banking': 'Internet Banking',
+    QRIS: 'QRIS',
+    'BI-FAST': 'BI-FAST',
+    Paylater: 'Paylater',
+    Cashback: 'Cashback',
+  };
+  assert.deepEqual(auditDictionary(retainedCatalog, { minFallbackLength: 3 }), []);
+
+  const untranslatedSentence = {
+    'Pay your invoice with QRIS now': 'Pay your invoice with QRIS now',
+    'Transfer using Virtual Account today': 'Transfer using Virtual Account today',
+  };
+  const fallbackFindings = auditDictionary(untranslatedSentence).filter((f) => f.rule === 'silent-fallback');
+  assert.equal(fallbackFindings.length, 2);
 });

@@ -43,7 +43,7 @@ test('release build replaces stale Space assets and is idempotent', (t) => {
 });
 
 // These retained brands are documented in scripts/README.md and its skill copy.
-for (const brand of ['Apple Health', 'Google Play', 'App Store', 'SatuSehat', 'Mobile JKN']) {
+for (const brand of ['Apple Health', 'Google Play', 'App Store', 'SatuSehat', 'Mobile JKN', 'QRIS', 'BI-FAST', 'Virtual Account']) {
   test(`release bundle retains ${brand} without exempting surrounding English`, async () => {
     const bundleUrl = pathToFileURL(path.join(__dirname, '..', 'space', 'engine.bundle.js')).href;
     const engine = await import(bundleUrl);
