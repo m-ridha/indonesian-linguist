@@ -2098,6 +2098,8 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Account balance and balance at the start of yoga practice': 'Saldo rekening dan keseimbangan di awal latihan yoga',
     'Opening balance and balance at the start of yoga practice': 'Saldo awal dan keseimbangan di awal latihan yoga',
     'Your opening balance and balance at the start of yoga practice': 'Saldo rekening Anda pada awal bulan dan keseimbangan di awal latihan yoga',
+    "Opening balance and balance at the start of this month's yoga practice": 'Saldo yang tercatat pada awal bulan dan keseimbangan di awal bulan saat latihan yoga',
+    "Closing balance and balance at the end of this month's yoga practice": 'Saldo yang tercatat pada akhir bulan dan keseimbangan di akhir bulan saat latihan yoga',
     'Account balance and work-life balance': 'Saldo rekening dan keseimbangan hidup',
     'Account balance and work-life balance tips': 'Saldo rekening dan keseimbangan antara pekerjaan dan kehidupan',
     'Account balance and current work-life balance': 'Saldo rekening dan keseimbangan saat ini antara pekerjaan dan kehidupan',
@@ -2137,6 +2139,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Account balance and wallet balance': 'Saldo rekening dan keseimbangan dompet',
     'Current balance and current wallet balance': 'Saldo saat ini dan keseimbangan saat ini untuk dompet',
     'Current balance and opening balance for this month': 'Saldo saat ini dan keseimbangan pada awal bulan ini',
+    'Current balance and closing balance for this month': 'Saldo saat ini dan keseimbangan pada akhir bulan ini',
     'Current balance and opening balance for 2026': 'Saldo saat ini dan keseimbangan pada awal 2026',
     'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini',
     'Ledger balance and current balance': 'Saldo pembukuan dan keseimbangan saat ini',
@@ -2148,7 +2151,7 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     'Review payment settlement and dispute resolution for users before merchant settlement': 'Tinjau penyelesaian transaksi pembayaran dan penyelesaian sengketa pengguna sebelum penyelesaian sengketa merchant',
     'Review payment dispute resolution and payment settlement': 'Tinjau penyelesaian sengketa pembayaran dan penyelesaian sengketa',
   };
-  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 13);
+  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 14);
   assert.equal(
     auditDictionary({
       'Available balance and current balance': 'Saldo efektif dan keseimbangan saat ini Anda',
