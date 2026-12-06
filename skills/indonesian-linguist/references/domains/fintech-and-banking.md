@@ -30,7 +30,7 @@ Use this reference module whenever translating, localizing, or editing mobile ba
 ### B. Pronoun Policy: Default Formal `Anda` (With Controlled Consumer Override)
 
 - **Default Banking & Investment Lock (`Anda`)**: Strictly lock to **`Anda`** (always capitalized) across retail banking, corporate/SME banking, lending, wealth management, insurance, and all security-sensitive screens.
-- **Explicit Consumer E-Wallet Override (`kamu / -mu`)**: Youth-oriented e-wallets or consumer finance apps may explicitly override to **`kamu / -mu`** per Project Voice Precedence (`SKILL.md` §2.A.3). Never mix *Anda* and *kamu* within the same product surface.
+- **Explicit Consumer E-Wallet Override (`kamu / -mu`)**: Youth-oriented e-wallets or consumer finance apps may explicitly override to **`kamu / -mu`** per Project Voice Precedence (`SKILL.md` §2.A.3). Apply one pronoun choice consistently across the entire product (never mix *Anda* and *kamu* across screens); use implicit pronoun-free wording on security screens where needed.
 - **Drop the Pronoun (Implicit UI Controls)**: Omit the pronoun on interactive buttons, input hints, and direct action prompts (*"Masukkan PIN"*, *"Pilih rekening tujuan"*, *"Konfirmasi transfer"*, not *"Silakan masukkan PIN Anda"*).
 - **No Personal Pronouns for Inanimate Entities**: Never translate English *it / they / them* as `ia`, `dia`, or `mereka` for accounts, cards, funds, transfers, or bills. Repeat the noun (*"Dana tersebut"*, *"Transaksi ini"*) or use passive voice (*"Saldo telah diperbarui"*).
 
@@ -70,9 +70,9 @@ The following table resolves high-frequency machine calques, false cognates, and
 | **Tenor / Loan term** | `Istilah pinjaman` | **Tenor / Jangka waktu pinjaman** | Repayment duration in months or years |
 | **Collateral** | `Sampingan / Jaminan sampingan` | **Agunan / Jaminan** | Pledged asset backing a credit facility (e.g., *Kredit Tanpa Agunan / KTA*) |
 | **Default** *(loan / bond)* | `Bawaan / Standar` | **Gagal bayar / Wanprestasi** | Failure to meet scheduled debt obligations |
-| **Grace period** | `Periode rahmat` | **Masa tenggang** | Penalty-free window before interest or late fees accrue |
+| **Grace period** | `Periode rahmat` | **Masa tenggang** | **Loans / installments**: defers repayment of principal and/or installments while interest may still accrue (refer readers to loan terms for applicable interest and fees). **Credit cards**: interest-free window before interest or late fees accrue |
 | **Underwriting** | `Menulis di bawah` | **Penilaian risiko kredit / *Underwriting*** | Credit/insurance risk evaluation before approval |
-| **Write-off** | `Menulis mati / Hapus tulis` | **Hapus buku / Hapus tagih** | Accounting removal of uncollectible receivables |
+| **Write-off** | `Menulis mati / Hapus tulis` | **Hapus buku** *(accounting write-off)* | Removes uncollectible receivables from the balance sheet while collection rights may remain intact; reserve **Hapus tagih** strictly for cancellation/extinguishment of the lender's collection claim |
 | **Prepayment / Early repayment** | `Pembayaran terlalu dini` | **Pelunasan dipercepat** | Settling a loan ahead of schedule |
 | **Debt / Accounts payable** `[Enforced by audit-id.js]` | `Hutang / Hutang usaha` | **Utang / Utang usaha** | Enforces KBBI VI standard **utang** (never `hutang`); pair with **Piutang / Piutang usaha** for *Accounts receivable* |
 | **Mutual fund** | `Dana bersama` | **Reksa dana** | Pooled investment vehicle regulated by OJK |
@@ -120,7 +120,7 @@ Financial copy requires spotless orthography and exact numeric formatting. Enfor
 ### EYD V Currency & Number Formatting Rules
 - **Rupiah prefix**: Write **`Rp`** directly attached to the first digit with **no period and no space**: ✅ **`Rp150.000`**, **`Rp2.500.000,00`** (never `Rp. 150.000` or `Rp 150.000`).
 - **Thousands & decimals**: Use a period (`.`) for thousands and a comma (`,`) for decimals: ✅ **`6,25% p.a.`**, **`Rp1.250.500,50`**.
-- **ISO currency code**: Use **`IDR`** with a space only in cross-border FX/SWIFT contexts (`IDR 150.000` / `USD 100.00`).
+- **ISO currency code**: Use **`IDR`** with a space only in cross-border FX/SWIFT contexts: **`IDR 150.000`** / **`USD 100,00`** in Indonesian-formatted copy (use period decimals such as `USD 100.00` only when an external SWIFT or payment-rail format mandates it).
 
 ---
 
@@ -130,12 +130,12 @@ Financial copy requires spotless orthography and exact numeric formatting. Enfor
 
 | Acronym | Official Expansion & Regulatory Scope |
 | --- | --- |
-| **BI** | *Bank Indonesia*. Central bank regulating monetary policy and payment systems (PBI No. 22/23/PBI/2020 and PBI No. 23/6/PBI/2021). |
+| **BI** | *Bank Indonesia*. Central bank regulating monetary policy and payment systems (PBI No. 22/23/PBI/2020, PBI No. 23/6/PBI/2021, and PBI No. 23/7/PBI/2021). |
 | **OJK** | *Otoritas Jasa Keuangan*. Supervises banking, capital markets, non-bank financial institutions, LPBBTI, and ITSK. |
 | **LPS** | *Lembaga Penjamin Simpanan*. Deposit insurance corporation; official disclosures state deposits are guaranteed up to the statutory cap and maximum guarantee interest rate. |
 | **PPATK** | *Pusat Pelaporan dan Analisis Transaksi Keuangan*. Financial intelligence unit overseeing APU-PPT. |
 | **LAPS SJK** | *Lembaga Alternatif Penyelesaian Sengketa Sektor Jasa Keuangan*. Official financial dispute resolution body. |
-| **PJP & PIP** | *Penyedia Jasa Pembayaran* (payment service providers) and *Penyelenggara Infrastruktur Sistem Pembayaran* (clearing/settlement operators per PBI 23/6/PBI/2021). |
+| **PJP & PIP** | *Penyedia Jasa Pembayaran* (payment service providers per PBI 23/6/PBI/2021) and *Penyelenggara Infrastruktur Sistem Pembayaran* (clearing/settlement operators per PBI 23/7/PBI/2021). |
 | **PUJK** | *Pelaku Usaha Jasa Keuangan*. Financial service providers regulated under POJK No. 22/2023. |
 | **QRIS** | *Quick Response Code Indonesian Standard*. Write **`QRIS`** directly (*"Bayar dengan QRIS"*, *"Pindai QRIS"*). Avoid redundant `Kode QRIS` when referring to the standard itself because "Code" is already inside the acronym. |
 | **BI-FAST** | Real-time 24/7 retail interbank transfer rail operated by Bank Indonesia. |

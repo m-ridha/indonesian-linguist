@@ -447,12 +447,28 @@ const KNOWN_CALQUE_TRAPS = [
   },
   {
     keyMatch: /(?:^|[^a-z0-9])(?:(?:account|available|current|remaining|opening|closing|ending|starting|total|wallet|cash|savings?|credit|debit|ledger|statement|e[\s_-]?wallet|card|loan|principal|minimum)[\s_-]+balance|balance[\s_-]+(?:inquiry|check|history|transfer|due|remaining|summary|limit))(?=$|[^a-z0-9])/i,
-    badVal: /\bkeseimbangan\b/i,
+    badVal: {
+      /** @param {string} val */
+      test(val) {
+        if (/\bkeseimbangan\s+(?:akun|rekening|dompet|saldo|kas|tabungan|kartu|pinjaman|pokok|kredit|debit|tersedia|efektif|akhir|awal|total|minimum)\b/i.test(val)) {
+          return true;
+        }
+        return /\bkeseimbangan\b/i.test(val) && !/\bsaldo\b/i.test(val);
+      },
+    },
     fix: 'Saldo / Saldo rekening',
   },
   {
     keyMatch: /(?:^|[^a-z0-9])(?:interest[\s_-]+(?:rates?|earned|paid|income|expense|payment|accrued)|(?:annual|monthly|daily|compound|simple|accrued|loan|deposit|savings?|fixed|floating|effective|flat)[\s_-]+interest)(?=$|[^a-z0-9])/i,
-    badVal: /\b(?:tingkat\s+)?minat\b/i,
+    badVal: {
+      /** @param {string} val */
+      test(val) {
+        if (/\b(?:(?:tingkat|suku)\s+minat|minat\s+(?:tahunan|bulanan|harian|majemuk|pinjaman|deposito|tabungan|kredit|efektif|tetap|mengambang|flat))\b/i.test(val)) {
+          return true;
+        }
+        return /\bminat\b/i.test(val) && !/\bbunga\b/i.test(val);
+      },
+    },
     fix: 'Bunga / Suku bunga',
   },
   {
@@ -462,7 +478,16 @@ const KNOWN_CALQUE_TRAPS = [
   },
   {
     keyMatch: /(?:^|[^a-z0-9])(?:(?:payment|merchant|transaction|fund|daily|auto|instant|batch|bank|clearing)[\s_-]+settlement|settlement[\s_-]+(?:account|batch|cycle|payout))(?=$|[^a-z0-9])/i,
-    badVal: /\b(?:pemukiman|permukiman|penyelesaian\s+sengketa)\b/i,
+    badVal: {
+      /** @param {string} val */
+      test(val) {
+        if (/\b(?:pemukiman|permukiman)\b/i.test(val)) return true;
+        if (/\bpenyelesaian\s+sengketa\s+(?:pembayaran|transaksi|merchant|dana|bank|kliring)\b/i.test(val)) {
+          return true;
+        }
+        return /\bpenyelesaian\s+sengketa\b/i.test(val) && !/\b(?:penyelesaian\s+(?:transaksi|pembayaran)|settlement|dana\s+masuk)\b/i.test(val);
+      },
+    },
     fix: 'Penyelesaian transaksi (Settlement) / Dana masuk',
   },
   {

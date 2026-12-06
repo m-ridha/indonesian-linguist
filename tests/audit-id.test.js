@@ -2092,12 +2092,16 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
   assert.ok(sourceCalques.some((f) => f.key === 'lbl_bal' && f.message.includes('Saldo / Saldo rekening')));
   assert.ok(sourceCalques.some((f) => f.key === 'lbl_mat' && f.message.includes('Jatuh tempo / Tanggal jatuh tempo')));
 
-  // Natural Indonesian fintech translations pass cleanly
+  // Natural Indonesian fintech translations pass cleanly (including compound sentences with separate non-financial concepts)
   const goodFintechCatalog = {
     'Account balance': 'Saldo rekening',
+    'Account balance and work-life balance': 'Saldo rekening dan keseimbangan hidup',
     'Interest rate': 'Suku bunga',
+    'Interest rate offers tailored to your interests.': 'Penawaran suku bunga sesuai minat Anda.',
+    'Lower interest rates increase investor interest': 'Suku bunga yang lebih rendah meningkatkan minat investor.',
     'Loan principal': 'Pokok pinjaman',
     'Payment settlement': 'Penyelesaian transaksi',
+    'Dispute resolution for payment settlement': 'Penyelesaian sengketa terkait penyelesaian transaksi pembayaran',
     'Maturity date': 'Tanggal jatuh tempo',
     'Dividend yield': 'Imbal hasil dividen',
     'Bank run': 'Penarikan dana massal',
@@ -2107,6 +2111,13 @@ test('auditDictionary: flags fintech, banking, and payment calque traps while ex
     Cashback: 'Cashback',
   };
   assert.deepEqual(auditDictionary(goodFintechCatalog), []);
+
+  // Compound sentences where a second financial phrase is still calqued remain caught
+  const mixedCompoundCalques = {
+    'Account balance and wallet balance': 'Saldo rekening dan keseimbangan dompet',
+    'Base interest rate and annual interest rate': 'Suku bunga dasar dan tingkat minat tahunan',
+  };
+  assert.equal(auditDictionary(mixedCompoundCalques).filter((f) => f.rule === 'polysemy-calque').length, 2);
 
   // Non-financial contexts must NOT be falsely flagged
   const nonFinancialCatalog = {

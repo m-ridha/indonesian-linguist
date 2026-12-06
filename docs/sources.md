@@ -78,7 +78,7 @@ Every rule, blacklist, and disambiguation in `indonesian-linguist` is grounded i
 1. **Undang-Undang Nomor 4 Tahun 2023 tentang Pengembangan dan Penguatan Sektor Keuangan (UU P2SK)**:
    - Establishes the statutory umbrella for Indonesia's financial sector reform, codifying *Inovasi Teknologi Sektor Keuangan (ITSK)* and statutory consumer protection terminology (*pelindungan konsumen*).
 2. **Bank Indonesia (BI)**:
-   - *Peraturan Bank Indonesia (PBI) No. 22/23/PBI/2020 tentang Sistem Pembayaran* & *PBI No. 23/6/PBI/2021 tentang Penyedia Jasa Pembayaran (PJP)*: Establishes activity-based classification for *Penyedia Jasa Pembayaran (PJP)*, *Penyelenggara Infrastruktur Sistem Pembayaran (PIP)*, *Uang Elektronik*, and *Dompet Elektronik*.
+   - *Peraturan Bank Indonesia (PBI) No. 22/23/PBI/2020 tentang Sistem Pembayaran*, *PBI No. 23/6/PBI/2021 tentang Penyedia Jasa Pembayaran (PJP)*, & *PBI No. 23/7/PBI/2021 tentang Penyelenggara Infrastruktur Sistem Pembayaran (PIP)*: Establishes activity-based classification for *Penyedia Jasa Pembayaran (PJP)*, *Penyelenggara Infrastruktur Sistem Pembayaran (PIP)*, *Uang Elektronik*, and *Dompet Elektronik*.
    - National payment rail standards under Blueprint Sistem Pembayaran Indonesia (BSPI): **QRIS** (*Quick Response Code Indonesian Standard*), **BI-FAST**, **BI-RTGS**, **SKNBI**, **GPN** (*Gerbang Pembayaran Nasional*), and **SNAP** (*Standar Nasional Open API Pembayaran*).
 3. **Otoritas Jasa Keuangan (OJK)**:
    - *POJK No. 40 Tahun 2024 tentang Layanan Pendanaan Bersama Berbasis Teknologi Informasi (LPBBTI)* (replacing POJK No. 10/POJK.05/2022): Codifies *LPBBTI* (P2P lending), *pemberi dana*, and *penerima dana*.
