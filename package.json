@@ -30,7 +30,6 @@
   },
   "files": [
     "AGENTS.md",
-    "SKILL.md",
     "plugin.json",
     "CONTRIBUTING.md",
     "AI_POLICY.md",

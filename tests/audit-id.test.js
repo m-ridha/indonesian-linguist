@@ -2225,3 +2225,27 @@ test('auditDictionary: retains Indonesian fintech ecosystem loanwords without ex
   const fallbackFindings = auditDictionary(untranslatedSentence).filter((f) => f.rule === 'silent-fallback');
   assert.equal(fallbackFindings.length, 2);
 });
+
+test('CLI: copied skills/indonesian-linguist runs audit-id.js inside an ESM ("type": "module") consumer project', () => {
+  const skillSrc = path.join(__dirname, '..', 'skills', 'indonesian-linguist');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'skill-esm-'));
+
+  try {
+    fs.writeFileSync(path.join(tmpDir, 'package.json'), JSON.stringify({ type: 'module' }), 'utf8');
+    const copiedSkill = path.join(tmpDir, 'skills', 'indonesian-linguist');
+    fs.cpSync(skillSrc, copiedSkill, { recursive: true });
+    const sampleFile = path.join(tmpDir, 'sample.md');
+    fs.writeFileSync(sampleFile, 'Silakan simpan perubahan ini.\n', 'utf8');
+
+    const result = spawnSync(
+      process.execPath,
+      [path.join(copiedSkill, 'scripts', 'audit-id.js'), sampleFile],
+      { cwd: tmpDir, encoding: 'utf8' },
+    );
+
+    assert.equal(result.status, 0, `Expected exit 0, got ${result.status}: ${result.stderr}`);
+    assert.match(result.stdout, /Clean: 0 findings/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Contains the zero-dependency Node.js CLI and library module [`audit-id.js`](audit-id.js) for auditing Indonesian localization dictionaries (`.json`, `.js`, `.mjs`, Android `.xml`, iOS `.strings`) and prose documents (`.md`, `.txt`) against EYD V, UI polysemy traps, banned SMS abbreviations, and AI slop. The directory also houses [`build-space-engine.js`](build-space-engine.js) (which generates `space/engine.bundle.js` from the `ENGINE_EXPORT_START`/`ENGINE_EXPORT_END` block in `audit-id.js` and refreshes the version label in `space/index.html` for `npm run build:space`) and `sync-skill.js` (repo-level script mirroring root `SKILL.md`, `references/`, and `scripts/` into `skills/indonesian-linguist/` for `npm run sync`).
+Contains the zero-dependency Node.js CLI and library module [`audit-id.js`](audit-id.js) for auditing Indonesian localization dictionaries (`.json`, `.js`, `.mjs`, Android `.xml`, iOS `.strings`) and prose documents (`.md`, `.txt`) against EYD V, UI polysemy traps, banned SMS abbreviations, and AI slop. The directory also houses [`build-space-engine.js`](build-space-engine.js) (which generates `space/engine.bundle.js` from the `ENGINE_EXPORT_START`/`ENGINE_EXPORT_END` block in `audit-id.js` and refreshes the version label in `space/index.html` for `npm run build:space`) and `sync-skill.js` (repo-level script mirroring root `references/` and `scripts/` into `skills/indonesian-linguist/` for `npm run sync`).
 
 ## Interface
 
