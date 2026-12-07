@@ -30,7 +30,7 @@ You can open a **Pull Request directly** (without a prior issue) for:
 
 ### Track 2: New Domain Glossary, Core Invariant, or Architectural Change (`> 100` Lines or `>= 3` Core Files)
 If you want to:
-- Add a **brand-new domain or subculture glossary** under `skills/indonesian-linguist/references/domains/<domain-name>.md` (e.g., `fintech-and-banking.md`, `gaming-and-esports.md`, `ecommerce-and-logistics.md`),
+- Add a **brand-new domain or subculture glossary** under `skills/indonesian-linguist/references/domains/<domain-name>.md` (e.g., `legal-and-privacy.md`, `gaming-and-esports.md`, `ecommerce-and-logistics.md`),
 - Modify the non-negotiable linguistic invariants in [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-linguist/SKILL.md) or the always-on ruleset in [`AGENTS.md`](AGENTS.md), or
 - Change multi-agent plugin manifests or CLI behavior,
 
@@ -49,7 +49,7 @@ Every linguistic or localization rule added to this repository must be backed by
 | **Orthography / `Kata Baku` / Affixation** | Cite the official **KBBI Edisi VI** entry or **EYD Edisi V** (Permendikbudristek No. 18/2021) rule. |
 | **UI Polysemy / Microcopy / Compaction** | Include **Before (`❌`) vs. After (`✅`)** pairs and specify the UI surface (e.g., action button vs. status badge vs. segmented pill vs. form caption). |
 | **Domain / Subculture Glossary** | Demonstrate authentic Indonesian practitioner usage (or official Apple iOS / Google Android `id-ID` OS strings) and list the literal calque traps it prevents. |
-| **`scripts/audit-id.js` Rule Change** | Include both a **positive test case** (catches the error) and a **negative test case** (does not trigger false positives on valid Indonesian or retained loanwords) in [`tests/audit-id.test.js`](tests/audit-id.test.js). |
+| **`skills/indonesian-linguist/scripts/audit-id.js` Rule Change** | Include both a **positive test case** (catches the error) and a **negative test case** (does not trigger false positives on valid Indonesian or retained loanwords) in [`tests/audit-id.test.js`](tests/audit-id.test.js). |
 
 ---
 
@@ -63,7 +63,7 @@ Every linguistic or localization rule added to this repository must be backed by
    ```
 
 2. **Rebuild Derived Space Assets & Run Self-Audit**:
-   If you edit [`skills/indonesian-linguist/scripts/audit-id.js`](skills/indonesian-linguist/scripts/audit-id.js), regenerate `space/engine.bundle.js` before running tests:
+   If you edit [`skills/indonesian-linguist/scripts/audit-id.js`](skills/indonesian-linguist/scripts/audit-id.js) or [`package.json`](package.json), regenerate `space/engine.bundle.js` and `space/index.html` before running tests:
 
    ```bash
    npm run build:space
@@ -76,6 +76,12 @@ Every linguistic or localization rule added to this repository must be backed by
    ```bash
    npm test
    node scripts/audit-id.js docs/*.md scripts/README.md skills/indonesian-linguist/scripts/README.md skills/indonesian-linguist/references/README.md skills/indonesian-linguist/references/domains/README.md
+   ```
+
+   Then run the Markdown linter, which needs network access on first use because `npx --yes` downloads `markdownlint-cli2` unless it is cached:
+
+   ```bash
+   npx --yes markdownlint-cli2
    ```
 
 4. **Commit & Open a Pull Request (Semantic Commit Style)**:
