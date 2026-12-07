@@ -76,6 +76,11 @@ Every linguistic or localization rule added to this repository must be backed by
    ```bash
    npm test
    node scripts/audit-id.js docs/*.md scripts/README.md skills/indonesian-linguist/scripts/README.md skills/indonesian-linguist/references/README.md skills/indonesian-linguist/references/domains/README.md
+   ```
+
+   Then run the Markdown linter, which needs network access on first use because `npx --yes` downloads `markdownlint-cli2` unless it is cached:
+
+   ```bash
    npx --yes markdownlint-cli2
    ```
 
