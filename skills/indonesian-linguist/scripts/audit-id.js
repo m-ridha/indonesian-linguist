@@ -2095,7 +2095,7 @@ function parseIosStringsLocale(content) {
   return dict;
 }
 
-if (require.main === module) {
+function runCli() {
   const argv = process.argv.slice(2);
   let showHelp = false;
   let jsonOutput = false;
@@ -2392,6 +2392,10 @@ Options:
   process.exitCode = hasOperationalErrors || (hasFindingFailures && !warnOnly) ? 1 : 0;
 }
 
+if (require.main === module) {
+  runCli();
+}
+
 module.exports = {
   auditText,
   auditDictionary,
@@ -2403,4 +2407,5 @@ module.exports = {
   parseIosStringsLocale,
   sanitizeDiagnostic,
   truncateToUtf8ByteLimit,
+  runCli,
 };

@@ -11,10 +11,14 @@ test('release build replaces stale Space assets and is idempotent', (t) => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'linguist-release-'));
   t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
   const root = path.join(__dirname, '..');
-  for (const directory of ['scripts', 'space']) {
-    fs.mkdirSync(path.join(fixture, directory));
+  for (const directory of ['scripts', 'space', path.join('skills', 'indonesian-linguist', 'scripts')]) {
+    fs.mkdirSync(path.join(fixture, directory), { recursive: true });
   }
-  for (const file of ['package.json', 'scripts/build-space-engine.js', 'scripts/audit-id.js']) {
+  for (const file of [
+    'package.json',
+    'scripts/build-space-engine.js',
+    path.join('skills', 'indonesian-linguist', 'scripts', 'audit-id.js'),
+  ]) {
     fs.copyFileSync(path.join(root, file), path.join(fixture, file));
   }
 
@@ -90,7 +94,7 @@ test('Space HTML contains exactly one version badge matching the package and eng
   assert.strictEqual(badges[0][1].trim(), `v${engine.VERSION}`, 'static badge must match the runtime version');
 });
 
-test('space/engine.bundle.js is synchronized with scripts/audit-id.js', () => {
+test('space/engine.bundle.js is synchronized with skills/indonesian-linguist/scripts/audit-id.js', () => {
   const expected = generateSpaceEngine();
   const bundlePath = path.join(__dirname, '..', 'space', 'engine.bundle.js');
   assert.ok(fs.existsSync(bundlePath), 'space/engine.bundle.js must exist');

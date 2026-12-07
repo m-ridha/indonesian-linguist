@@ -12,7 +12,7 @@ Before opening an issue or Pull Request, align your change with our three core p
 
 1. ***"Baku tak mesti kaku, santai bukan sembarangan"***: Every rule must produce Bahasa Indonesia that is both **grammatically accurate** (EYD Edisi V & KBBI VI) and **contextually natural** in real-world software, prose, or subculture usage.
 2. **High-Signal, Zero-Bloat Context (YAGNI)**: Every line in `SKILL.md` and `references/` consumes model context tokens. Do not add speculative filler, unverified regional dialect roleplay, or stub registries.
-3. **Single-Skill Entry Point (`/indonesian-linguist`)**: Users only ever invoke **one** unified skill (`indonesian-linguist`). New domains or linguistic rules belong in modular files under `references/` and are routed from `SKILL.md`.
+3. **Single-Skill Entry Point (`/indonesian-linguist`)**: Users only ever invoke **one** unified skill (`indonesian-linguist`). New domains or linguistic rules belong in modular files under `skills/indonesian-linguist/references/` and are routed from `skills/indonesian-linguist/SKILL.md`.
 4. **Humans Own the Outcomes**: Using AI tools (including `/indonesian-linguist` itself) to help draft a contribution is welcome, but every PR requires a human author who has personally verified the linguistic accuracy and can explain it in review. See [`AI_POLICY.md`](AI_POLICY.md).
 
 ---
@@ -23,20 +23,20 @@ Contributions follow a two-track intake model defined in [`.github/PULL_REQUEST_
 
 ### Track 1: Linguistic Fix, Glossary Addition, or Minor Patch (`<= 100` Non-Test Lines, `< 3` Core Files)
 You can open a **Pull Request directly** (without a prior issue) for:
-- Adding missing `Kata Baku` vs. `Tidak Baku` entries in [`references/core-grammar-and-eyd.md`](references/core-grammar-and-eyd.md).
-- Adding isolated UI polysemy or lexical compaction cases in [`references/ui-localization-and-polysemy.md`](references/ui-localization-and-polysemy.md) or [`references/ui-compaction-and-microcopy.md`](references/ui-compaction-and-microcopy.md).
-- Expanding an existing domain glossary under [`references/domains/`](references/domains/README.md) (e.g., [`fitness-and-gym.md`](references/domains/fitness-and-gym.md) or [`tech-and-developer.md`](references/domains/tech-and-developer.md)).
-- Fixing false positives or adding deterministic rules and unit tests in [`scripts/audit-id.js`](scripts/audit-id.js) and [`tests/audit-id.test.js`](tests/audit-id.test.js).
+- Adding missing `Kata Baku` vs. `Tidak Baku` entries in [`skills/indonesian-linguist/references/core-grammar-and-eyd.md`](skills/indonesian-linguist/references/core-grammar-and-eyd.md).
+- Adding isolated UI polysemy or lexical compaction cases in [`skills/indonesian-linguist/references/ui-localization-and-polysemy.md`](skills/indonesian-linguist/references/ui-localization-and-polysemy.md) or [`skills/indonesian-linguist/references/ui-compaction-and-microcopy.md`](skills/indonesian-linguist/references/ui-compaction-and-microcopy.md).
+- Expanding an existing domain glossary under [`skills/indonesian-linguist/references/domains/`](skills/indonesian-linguist/references/domains/README.md) (e.g., [`fitness-and-gym.md`](skills/indonesian-linguist/references/domains/fitness-and-gym.md) or [`tech-and-developer.md`](skills/indonesian-linguist/references/domains/tech-and-developer.md)).
+- Fixing false positives or adding deterministic rules and unit tests in [`skills/indonesian-linguist/scripts/audit-id.js`](skills/indonesian-linguist/scripts/audit-id.js) and [`tests/audit-id.test.js`](tests/audit-id.test.js).
 
 ### Track 2: New Domain Glossary, Core Invariant, or Architectural Change (`> 100` Lines or `>= 3` Core Files)
 If you want to:
-- Add a **brand-new domain or subculture glossary** under `references/domains/<domain-name>.md` (e.g., `fintech-and-banking.md`, `gaming-and-esports.md`, `ecommerce-and-logistics.md`),
+- Add a **brand-new domain or subculture glossary** under `skills/indonesian-linguist/references/domains/<domain-name>.md` (e.g., `fintech-and-banking.md`, `gaming-and-esports.md`, `ecommerce-and-logistics.md`),
 - Modify the non-negotiable linguistic invariants in [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-linguist/SKILL.md) or the always-on ruleset in [`AGENTS.md`](AGENTS.md), or
 - Change multi-agent plugin manifests or CLI behavior,
 
 please follow our two-stage alignment workflow:
 1. **Open a Proposal Issue**: Use the [Feature / Domain Glossary Proposal template](.github/ISSUE_TEMPLATE/feature_proposal.md) to outline the domain, target register/pronoun, and 5-10 sample before/after terms.
-2. **Submit the Pull Request**: Once the maintainer aligns on scope, open a Pull Request referencing the issue (`Closes #<issue>`) using the template in [`references/domains/README.md`](references/domains/README.md).
+2. **Submit the Pull Request**: Once the maintainer aligns on scope, open a Pull Request referencing the issue (`Closes #<issue>`) using the template in [`skills/indonesian-linguist/references/domains/README.md`](skills/indonesian-linguist/references/domains/README.md).
 
 ---
 
@@ -62,20 +62,20 @@ Every linguistic or localization rule added to this repository must be backed by
    git checkout -b feat/fintech-glossary
    ```
 
-2. **Keep Root and Plugin Assets Synchronized**:
-   If you edit [`references/`](references/) or [`scripts/`](scripts/), always sync the plugin mirror before committing:
+2. **Rebuild Derived Space Assets & Run Self-Audit**:
+   If you edit [`skills/indonesian-linguist/scripts/audit-id.js`](skills/indonesian-linguist/scripts/audit-id.js), regenerate `space/engine.bundle.js` before running tests:
 
    ```bash
-   npm run sync
+   npm run build:space
    ```
 
-   *(The `npm run sync` script copies all files under `scripts/` except `scripts/sync-skill.js` — including any git-ignored files — along with `references/`, into `skills/indonesian-linguist/`, leaving [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-linguist/SKILL.md) as the sole canonical `SKILL.md`. Our automated test suite in [`tests/manifests.test.js`](tests/manifests.test.js) detects missing or changed plugin copies of current non-ignored root files, and also fails if root `SKILL.md` exists or if `skills/indonesian-linguist/SKILL.md` exceeds Antigravity's 24,000-byte load limit.)*
+   *(All canonical skill files live directly inside [`skills/indonesian-linguist/`](skills/indonesian-linguist/SKILL.md) with zero duplicated `references/` or `audit-id.js` copies; [`scripts/audit-id.js`](scripts/audit-id.js) is a thin shim forwarding to [`skills/indonesian-linguist/scripts/audit-id.js`](skills/indonesian-linguist/scripts/audit-id.js). Our automated test suite in [`tests/manifests.test.js`](tests/manifests.test.js) fails if `skills/indonesian-linguist/SKILL.md` exceeds Antigravity's 24,000-byte load limit.)*
 3. **Run Offline Verification & Self-Audit**:
    Run the zero-dependency test suite and deterministic auditor locally (detailed guidelines in [`docs/testing.md`](docs/testing.md)):
 
    ```bash
    npm test
-   node scripts/audit-id.js docs/*.md scripts/README.md references/README.md references/domains/README.md
+   node scripts/audit-id.js docs/*.md scripts/README.md skills/indonesian-linguist/scripts/README.md skills/indonesian-linguist/references/README.md skills/indonesian-linguist/references/domains/README.md
    ```
 
 4. **Commit & Open a Pull Request (Semantic Commit Style)**:

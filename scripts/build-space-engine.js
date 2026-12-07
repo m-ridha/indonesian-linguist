@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Build script to generate space/engine.bundle.js from scripts/audit-id.js.
- * Strictly guarantees that scripts/audit-id.js remains the single source of truth
+ * Build script to generate space/engine.bundle.js from skills/indonesian-linguist/scripts/audit-id.js.
+ * Strictly guarantees that skills/indonesian-linguist/scripts/audit-id.js remains the single source of truth
  * for all regex patterns, rules, dictionaries, and analysis logic.
  */
 
@@ -23,7 +23,7 @@ function getPackageVersion() {
 
 function generateSpaceEngine() {
   const version = getPackageVersion();
-  const auditPath = path.join(__dirname, 'audit-id.js');
+  const auditPath = path.join(__dirname, '..', 'skills', 'indonesian-linguist', 'scripts', 'audit-id.js');
   const source = fs.readFileSync(auditPath, 'utf8');
 
   const startIndex = source.indexOf(START_MARKER);
@@ -31,7 +31,7 @@ function generateSpaceEngine() {
 
   if (startIndex === -1 || endIndex === -1 || startIndex >= endIndex) {
     throw new Error(
-      `Failed to find valid engine delimiter comments (${START_MARKER} and ${END_MARKER}) in scripts/audit-id.js.`
+      `Failed to find valid engine delimiter comments (${START_MARKER} and ${END_MARKER}) in skills/indonesian-linguist/scripts/audit-id.js.`
     );
   }
 
@@ -40,7 +40,7 @@ function generateSpaceEngine() {
   return `// @ts-check
 /**
  * Indonesian Linguist Client Engine Bundle
- * AUTOMATICALLY GENERATED from scripts/audit-id.js — DO NOT EDIT DIRECTLY.
+ * AUTOMATICALLY GENERATED from skills/indonesian-linguist/scripts/audit-id.js — DO NOT EDIT DIRECTLY.
  * Run "npm run build:space" to regenerate.
  */
 
