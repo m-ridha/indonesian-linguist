@@ -137,7 +137,7 @@ When activated, [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-lingui
 
 ```text
 1. Identify Task & Register → Lock pronoun (Anda vs. kamu/-mu vs. implicit) & formality level
-2. Load Matching Reference  → Read only the relevant file under references/ or references/domains/
+2. Load Matching Reference  → Read only the relevant file under skills/indonesian-linguist/references/
 3. Apply Domain & UI Rules  → Resolve polysemy, compact tight UI strings, retain community loanwords
 4. Run Pre-Delivery Audit   → Check silent fallbacks (key === value), placeholders, EYD V, & slop
 ```
@@ -146,16 +146,16 @@ When activated, [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-lingui
 | --- | --- |
 | [`skills/indonesian-linguist/SKILL.md`](skills/indonesian-linguist/SKILL.md) | Canonical single skill (`/indonesian-linguist`): core rules, fast routing table, and verification checklist. |
 | [`AGENTS.md`](AGENTS.md) | Compact always-on ruleset for agents that auto-load project rules from the repo root. |
-| [`references/ui-localization-and-polysemy.md`](references/ui-localization-and-polysemy.md) | 60 isolated UI verb/noun polysemy resolutions, button imperatives, form antecedents, inanimate pronoun bans, and singular `they` resolution. |
-| [`references/ui-compaction-and-microcopy.md`](references/ui-compaction-and-microcopy.md) | Segmented pill lexical compaction, banned SMS slang (`yg`, `dgn`, `utk`), error states, empty states, and modals. |
-| [`references/domains/fitness-and-gym.md`](references/domains/fitness-and-gym.md) | Comprehensive strength training & fitness subculture glossary (loanwords, calque blacklists, `Body weight` vs. `Bodyweight` vs. `Beban`, 1RM, streaks, coaching personas). |
-| [`references/domains/fintech-and-banking.md`](references/domains/fintech-and-banking.md) | Indonesian digital banking, fintech, e-wallet, payment rail (QRIS, BI-FAST, VA, SNAP), lending, investment, and OJK/BI/LPS compliance glossary. |
-| [`references/domains/medical-and-healthcare.md`](references/domains/medical-and-healthcare.md) | Telemedicine, electronic medical records (RME and SatuSehat interoperability), clinical hospital workflows, diagnostic lab specimens, BPOM drug classifications, and patient-facing consultations. |
-| [`references/domains/tech-and-developer.md`](references/domains/tech-and-developer.md) | Developer loanwords (`API key`, `endpoint`, `reverse proxy`), brand retention, and official Android/iOS `id-ID` system strings. |
-| [`references/anti-slop-and-calques.md`](references/anti-slop-and-calques.md) | Ten zero-tolerance AI-slop bans (*hiruk pikuk*, negative parallelisms, em dashes) and syntactic calque repairs. |
-| [`references/core-grammar-and-eyd.md`](references/core-grammar-and-eyd.md) | EYD Edisi V rules, 80+ `Kata Baku` pairs, `di-` vs. `di`, `meN-` assimilation, D-M word order, and punctuation. |
-| [`references/writing-ux-marketing-seo-academic.md`](references/writing-ux-marketing-seo-academic.md) | Ivan Lanin's 5 registers, social/marketing copy, landing pages, SEO `<title>` rules, and academic IMRaD standards. |
-| [`scripts/audit-id.js`](scripts/audit-id.js) | Zero-dependency CLI auditor for scanning `.json`/`.js`/`.mjs`, Android `.xml`, and iOS `.strings` locale dictionaries and `.md`/`.txt` prose for defects. |
+| [`skills/indonesian-linguist/references/ui-localization-and-polysemy.md`](skills/indonesian-linguist/references/ui-localization-and-polysemy.md) | 60 isolated UI verb/noun polysemy resolutions, button imperatives, form antecedents, inanimate pronoun bans, and singular `they` resolution. |
+| [`skills/indonesian-linguist/references/ui-compaction-and-microcopy.md`](skills/indonesian-linguist/references/ui-compaction-and-microcopy.md) | Segmented pill lexical compaction, banned SMS slang (`yg`, `dgn`, `utk`), error states, empty states, and modals. |
+| [`skills/indonesian-linguist/references/domains/fitness-and-gym.md`](skills/indonesian-linguist/references/domains/fitness-and-gym.md) | Comprehensive strength training & fitness subculture glossary (loanwords, calque blacklists, `Body weight` vs. `Bodyweight` vs. `Beban`, 1RM, streaks, coaching personas). |
+| [`skills/indonesian-linguist/references/domains/fintech-and-banking.md`](skills/indonesian-linguist/references/domains/fintech-and-banking.md) | Indonesian digital banking, fintech, e-wallet, payment rail (QRIS, BI-FAST, VA, SNAP), lending, investment, and OJK/BI/LPS compliance glossary. |
+| [`skills/indonesian-linguist/references/domains/medical-and-healthcare.md`](skills/indonesian-linguist/references/domains/medical-and-healthcare.md) | Telemedicine, electronic medical records (RME and SatuSehat interoperability), clinical hospital workflows, diagnostic lab specimens, BPOM drug classifications, and patient-facing consultations. |
+| [`skills/indonesian-linguist/references/domains/tech-and-developer.md`](skills/indonesian-linguist/references/domains/tech-and-developer.md) | Developer loanwords (`API key`, `endpoint`, `reverse proxy`), brand retention, and official Android/iOS `id-ID` system strings. |
+| [`skills/indonesian-linguist/references/anti-slop-and-calques.md`](skills/indonesian-linguist/references/anti-slop-and-calques.md) | Ten zero-tolerance AI-slop bans (*hiruk pikuk*, negative parallelisms, em dashes) and syntactic calque repairs. |
+| [`skills/indonesian-linguist/references/core-grammar-and-eyd.md`](skills/indonesian-linguist/references/core-grammar-and-eyd.md) | EYD Edisi V rules, 80+ `Kata Baku` pairs, `di-` vs. `di`, `meN-` assimilation, D-M word order, and punctuation. |
+| [`skills/indonesian-linguist/references/writing-ux-marketing-seo-academic.md`](skills/indonesian-linguist/references/writing-ux-marketing-seo-academic.md) | Ivan Lanin's 5 registers, social/marketing copy, landing pages, SEO `<title>` rules, and academic IMRaD standards. |
+| [`skills/indonesian-linguist/scripts/audit-id.js`](skills/indonesian-linguist/scripts/audit-id.js) | Zero-dependency CLI auditor for scanning `.json`/`.js`/`.mjs`, Android `.xml`, and iOS `.strings` locale dictionaries and `.md`/`.txt` prose for defects. |
 
 ---
 

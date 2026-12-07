@@ -31,17 +31,18 @@ const MARKETPLACE_MANIFESTS = [
 ];
 
 const REQUIRED_REFERENCES = [
-  'references/README.md',
-  'references/ui-localization-and-polysemy.md',
-  'references/ui-compaction-and-microcopy.md',
-  'references/core-grammar-and-eyd.md',
-  'references/anti-slop-and-calques.md',
-  'references/writing-ux-marketing-seo-academic.md',
-  'references/domains/README.md',
-  'references/domains/fintech-and-banking.md',
-  'references/domains/fitness-and-gym.md',
-  'references/domains/medical-and-healthcare.md',
-  'references/domains/tech-and-developer.md',
+  'skills/indonesian-linguist/references/README.md',
+  'skills/indonesian-linguist/references/ui-localization-and-polysemy.md',
+  'skills/indonesian-linguist/references/ui-compaction-and-microcopy.md',
+  'skills/indonesian-linguist/references/core-grammar-and-eyd.md',
+  'skills/indonesian-linguist/references/anti-slop-and-calques.md',
+  'skills/indonesian-linguist/references/writing-ux-marketing-seo-academic.md',
+  'skills/indonesian-linguist/references/domains/README.md',
+  'skills/indonesian-linguist/references/domains/fintech-and-banking.md',
+  'skills/indonesian-linguist/references/domains/fitness-and-gym.md',
+  'skills/indonesian-linguist/references/domains/medical-and-healthcare.md',
+  'skills/indonesian-linguist/references/domains/tech-and-developer.md',
+  'skills/indonesian-linguist/scripts/README.md',
   'scripts/README.md',
 ];
 
@@ -125,64 +126,45 @@ function isGitIgnored(relPath) {
   }
 }
 
-function getAllFilesRecursively(dir, ignoreNames = []) {
-  const results = [];
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
-  for (const entry of entries) {
-    if (ignoreNames.includes(entry.name)) continue;
-    const full = path.join(dir, entry.name);
-    const rel = path.relative(root, full);
-    if (isGitIgnored(rel)) continue;
+function assertNoSymlinks(absDir) {
+  const relDir = path.relative(root, absDir);
+  assert.ok(!fs.lstatSync(absDir).isSymbolicLink(), `${relDir} must not be a symlink`);
 
+  const entries = fs.readdirSync(absDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const entryPath = path.join(absDir, entry.name);
+    const entryRel = path.relative(root, entryPath);
+    assert.ok(
+      !entry.isSymbolicLink() && !fs.lstatSync(entryPath).isSymbolicLink(),
+      `${entryRel} must not be a symlink`,
+    );
     if (entry.isDirectory()) {
-      results.push(...getAllFilesRecursively(full, ignoreNames));
-    } else if (entry.isFile()) {
-      results.push(full);
+      assertNoSymlinks(entryPath);
     }
   }
-  return results;
 }
 
-test('all required reference modules and scripts exist and are reachable from both root and plugin skill path without symlinks', () => {
-  // Collect all files from root references/ and scripts/ (excluding sync-skill.js)
-  const rootReferencesFiles = getAllFilesRecursively(path.join(root, 'references')).map((p) =>
-    path.relative(root, p),
+test('skills/indonesian-linguist holds the sole canonical references and auditor without symlinks or root duplicates', () => {
+  assert.ok(!fs.existsSync(path.join(root, 'references')), 'Root references/ must not duplicate skills/indonesian-linguist/references/');
+  assert.ok(!fs.existsSync(path.join(root, 'scripts', 'sync-skill.js')), 'scripts/sync-skill.js should be removed once duplicates are retired');
+  assert.ok(
+    !fs.existsSync(path.join(root, 'skills', SKILL_NAME, 'scripts', 'build-space-engine.js')),
+    'skills/indonesian-linguist/scripts/build-space-engine.js must not exist inside the distributed skill folder',
   );
-  const rootScriptsFiles = getAllFilesRecursively(path.join(root, 'scripts'), ['sync-skill.js']).map((p) =>
-    path.relative(root, p),
-  );
+  assert.ok(fs.existsSync(path.join(root, 'scripts', 'audit-id.js')), 'Root scripts/audit-id.js CLI shim must exist');
 
-  const allTrackedAssets = [...rootReferencesFiles, ...rootScriptsFiles];
+  assertNoSymlinks(path.join(root, 'skills', SKILL_NAME));
 
-  for (const rel of allTrackedAssets) {
-    const rootPath = path.join(root, rel);
-    const pluginPath = path.join(root, 'skills', SKILL_NAME, rel);
-
-    assert.ok(fs.existsSync(rootPath), `Missing root path: ${rel}`);
-    assert.ok(fs.existsSync(pluginPath), `Missing plugin-resolved path: skills/${SKILL_NAME}/${rel}`);
-
-    // Verify plugin paths are real files and directories, not dangling symlinks (ensures Codex/Claude standalone portability)
-    const lstat = fs.lstatSync(pluginPath);
-    assert.ok(!lstat.isSymbolicLink(), `skills/${SKILL_NAME}/${rel} must be a real file, not a symlink`);
-
-    // Verify intermediate path segments are also real directories and not symlinks
-    const relParts = rel.split('/');
-    let curPluginSegment = path.join(root, 'skills', SKILL_NAME);
-    for (const part of relParts.slice(0, -1)) {
-      curPluginSegment = path.join(curPluginSegment, part);
-      const segmentStat = fs.lstatSync(curPluginSegment);
-      assert.ok(!segmentStat.isSymbolicLink(), `${curPluginSegment} must not be a symlink`);
-    }
-
-    // Verify contents match root verbatim
-    const rootContent = fs.readFileSync(rootPath);
-    const pluginContent = fs.readFileSync(pluginPath);
-    assert.ok(rootContent.equals(pluginContent), `skills/${SKILL_NAME}/${rel} content drifted from root ${rel}`);
+  const skillAuditRel = path.join('skills', SKILL_NAME, 'scripts', 'audit-id.js');
+  for (const rel of [...REQUIRED_REFERENCES, skillAuditRel]) {
+    assert.ok(fs.existsSync(path.join(root, rel)), `Missing canonical asset: ${rel}`);
   }
 
-  // Verify the directory containers themselves are real directories and not symlinks
-  assert.ok(!fs.lstatSync(path.join(root, 'skills', SKILL_NAME, 'references')).isSymbolicLink(), 'skills references must not be a symlink');
-  assert.ok(!fs.lstatSync(path.join(root, 'skills', SKILL_NAME, 'scripts')).isSymbolicLink(), 'skills scripts must not be a symlink');
+  assert.strictEqual(
+    require(path.join(root, 'scripts', 'audit-id.js')),
+    require(path.join(root, skillAuditRel)),
+    'Root scripts/audit-id.js must forward directly to skills/indonesian-linguist/scripts/audit-id.js',
+  );
 });
 
 function isEscapedBacktick(content, pos) {
@@ -616,7 +598,6 @@ test('all markdown files have balanced code fences and zero unfinished TODO/TBD/
     'AI_POLICY.md',
     'SECURITY.md',
     'skills/indonesian-linguist/TEST.md',
-    'scripts/README.md',
     'docs/agent-portability.md',
     'docs/sources.md',
     'docs/testing.md',

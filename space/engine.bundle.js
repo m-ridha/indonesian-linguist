@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * Indonesian Linguist Client Engine Bundle
- * AUTOMATICALLY GENERATED from scripts/audit-id.js — DO NOT EDIT DIRECTLY.
+ * AUTOMATICALLY GENERATED from skills/indonesian-linguist/scripts/audit-id.js — DO NOT EDIT DIRECTLY.
  * Run "npm run build:space" to regenerate.
  */
 

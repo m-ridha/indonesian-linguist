@@ -2,7 +2,7 @@
 
 `indonesian-linguist` is packaged as a **single-skill, multi-agent distribution** inspired by [Ponytail](https://github.com/DietrichGebert/ponytail) and [bahasa-skills](https://github.com/alvinindra/bahasa-skills).
 
-Regardless of which AI coding agent or CLI harness you use, `indonesian-linguist` exposes **one unified skill** (`/indonesian-linguist`) and **one always-on instruction file** (`AGENTS.md` on workspace/instruction-tier harnesses), while progressively loading specialized reference modules from [`references/`](../references/) on demand.
+Regardless of which AI coding agent or CLI harness you use, `indonesian-linguist` exposes **one unified skill** (`/indonesian-linguist`) and **one always-on instruction file** (`AGENTS.md` on workspace/instruction-tier harnesses), while progressively loading specialized reference modules from [`skills/indonesian-linguist/references/`](../skills/indonesian-linguist/references/README.md) on demand.
 
 ---
 
@@ -20,10 +20,10 @@ Regardless of which AI coding agent or CLI harness you use, `indonesian-linguist
 
 ---
 
-## Single-Skill Sync Architecture
+## Self-Contained Single-Skill Architecture
 
-Plugin marketplaces, `skills.sh` (`npx skills add`), and standalone agent skill installers scan `skills/<skill-name>/SKILL.md`. Isolating `SKILL.md` inside `skills/indonesian-linguist/` prevents scanners from conflating repo-root `README.md` setup commands with skill runtime instructions.
+Plugin marketplaces, `skills.sh` (`npx skills add`), and standalone agent skill installers scan `skills/<skill-name>/SKILL.md`. Isolating `SKILL.md`, `references/`, and `scripts/audit-id.js` inside `skills/indonesian-linguist/` avoids file duplication and prevents scanners from conflating repo-root `README.md` setup commands with skill runtime instructions.
 
 To guarantee **only one skill** (`indonesian-linguist`) is exposed and self-contained across all distributions:
-- [`skills/indonesian-linguist/SKILL.md`](../skills/indonesian-linguist/SKILL.md) is the sole canonical `SKILL.md` (`npm test` verifies that no root `SKILL.md` exists).
-- `skills/indonesian-linguist/references/` and `skills/indonesian-linguist/scripts/` are real physical directories mirrored from root [`references/`](../references/) and [`scripts/`](../scripts/). Contributors must run `npm run sync` (or `node scripts/sync-skill.js`) whenever modifying canonical files under `references/` or `scripts/`; `npm test` validates that the copied assets match canonical sources byte-for-byte without mutating the checkout. This ensures isolated plugin caches in OpenAI Codex, Claude Code, and `skills.sh` preserve all relative links and scripts without depending on external symlinks.
+- [`skills/indonesian-linguist/SKILL.md`](../skills/indonesian-linguist/SKILL.md) is the sole canonical `SKILL.md` (`npm test` verifies that no root `SKILL.md` or duplicated root `references/` exists).
+- `skills/indonesian-linguist/references/` and `skills/indonesian-linguist/scripts/audit-id.js` are the sole canonical source files (real files and directories, not symlinks). Root `scripts/audit-id.js` is a thin CommonJS forwarding shim for existing CLI workflows (`node scripts/audit-id.js ...`). Whenever `skills/indonesian-linguist/scripts/audit-id.js` changes, run `npm run build:space` to keep `space/engine.bundle.js` synchronized.

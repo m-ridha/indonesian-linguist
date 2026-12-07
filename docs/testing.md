@@ -11,7 +11,7 @@ Testing is divided into three distinct automated layers:
 | Layer | Runner / Tool | Target | Purpose |
 | --- | --- | --- | --- |
 | **1. Unit & Manifest Tests** | `node --test tests/*.test.js` (`npm test`) | `tests/manifests.test.js`<br>`tests/audit-id.test.js`<br>`tests/space-engine.test.js` | Verifies multi-agent manifest consistency, byte limits, link integrity, auditor functions, and Space engine/bundle parity. |
-| **2. Deterministic Prose & i18n Auditor** | `node scripts/audit-id.js <targets>` | `docs/*.md`, `scripts/README.md`, `references/README.md`, `references/domains/README.md` | Audits documentation and reference indexes for AI slop, banned SMS slang, and non-standard spelling. Modules that quote banned forms as teaching examples are excluded. |
+| **2. Deterministic Prose & i18n Auditor** | `node scripts/audit-id.js <targets>` | `docs/*.md`, `scripts/README.md`, `skills/indonesian-linguist/scripts/README.md`, `skills/indonesian-linguist/references/README.md`, `skills/indonesian-linguist/references/domains/README.md` | Audits documentation and reference indexes for AI slop, banned SMS slang, and non-standard spelling. Modules that quote banned forms as teaching examples are excluded. |
 | **3. Markdown Style Linter** | `npx markdownlint-cli2` | All `.md` files | Enforces GitHub Flavored Markdown standards, code fence symmetry, and heading hierarchy. |
 
 ---
@@ -21,7 +21,7 @@ Testing is divided into three distinct automated layers:
 ### `tests/manifests.test.js`
 Smoke tests modeled on Ponytail and EGM multi-agent packaging:
 - **Manifest Version Parity**: Enforces that `package.json`, `plugin.json`, `gemini-extension.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.github/plugin/plugin.json` share the identical SemVer string.
-- **Single-Skill Architecture**: Asserts that `skills/indonesian-linguist/SKILL.md` is the sole canonical `SKILL.md` (with no root `SKILL.md`) and that `references/` + `scripts/` match the plugin mirror byte-for-byte.
+- **Single-Skill Architecture**: Asserts that `skills/indonesian-linguist/` is the sole canonical source for `SKILL.md`, `references/`, and `scripts/audit-id.js` (no root `SKILL.md` or duplicated root `references/`, and no symlinks).
 - **Antigravity Byte Limit**: Verifies `skills/indonesian-linguist/SKILL.md` does not exceed 24,000 bytes (Antigravity skill context limit).
 - **Broken Link Detection**: Scans all relative Markdown links across documentation, references, and manifests to ensure every target file exists on disk.
 - **Load-Bearing Invariants**: Validates that core linguistic rules (`"Baku tak mesti kaku"`, `"Sesuai input"`, `"Hapus penilaian"`, `"Minggu beruntun"`, `"hiruk pikuk"`, `"silakan"`) are documented in both `skills/indonesian-linguist/SKILL.md` and `AGENTS.md`.
@@ -54,7 +54,7 @@ Run the complete test and linting pipeline in your shell:
 npm test
 
 # 2. Run deterministic auditor over documentation and reference files
-node scripts/audit-id.js docs/*.md scripts/README.md references/README.md references/domains/README.md
+node scripts/audit-id.js docs/*.md scripts/README.md skills/indonesian-linguist/scripts/README.md skills/indonesian-linguist/references/README.md skills/indonesian-linguist/references/domains/README.md
 
 # 3. Run markdown style linting
 npx --yes markdownlint-cli2
@@ -69,6 +69,6 @@ When adding a new linguistic rule, domain term, or auditor fix:
    - In `tests/audit-id.test.js`, add a test case verifying the bad term/pattern is flagged with its expected rule name (`kata-tidak-baku`, `sms-abbreviation`, `polysemy-calque`, `slop-or-pleonasm`, or `silent-fallback`).
    - Add a positive test verifying the correct natural Indonesian form passes cleanly.
 2. **Implement the Rule**:
-   - Update `scripts/audit-id.js` (e.g. `NON_STANDARD_WORDS`, `KNOWN_CALQUE_TRAPS`, or `RETAINED_LOANWORD_PATTERNS`).
-3. **Synchronize Derived Assets & Verify Zero Regressions**:
-   - Run `npm run build:space && npm run sync` whenever `scripts/` or `references/` changes, then run `npm test` to verify all existing and new tests pass.
+   - Update `skills/indonesian-linguist/scripts/audit-id.js` (e.g. `NON_STANDARD_WORDS`, `KNOWN_CALQUE_TRAPS`, or `RETAINED_LOANWORD_PATTERNS`).
+3. **Rebuild Space Assets & Verify Zero Regressions**:
+   - Run `npm run build:space` whenever `skills/indonesian-linguist/scripts/audit-id.js` changes, then run `npm test` to verify all existing and new tests pass.
