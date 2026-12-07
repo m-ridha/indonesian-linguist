@@ -16,7 +16,7 @@ Regardless of which AI coding agent or CLI harness you use, `indonesian-linguist
 | **Gemini CLI** | `gemini-extension.json`, `AGENTS.md`, `commands/indonesian-linguist.toml`, `skills/indonesian-linguist/SKILL.md` | Install via `gemini extensions install https://github.com/m-ridha/indonesian-linguist`. |
 | **OpenCode** | `skills/indonesian-linguist/SKILL.md`, `AGENTS.md` | Install via `npx skills add m-ridha/indonesian-linguist` (or copy `skills/indonesian-linguist/` into `~/.agents/skills/indonesian-linguist` or `.agents/skills/indonesian-linguist`). |
 | **GitHub Copilot CLI** | `.github/plugin/plugin.json`, `commands/indonesian-linguist.toml`, `skills/indonesian-linguist/SKILL.md`, `AGENTS.md` | Install via `copilot plugin marketplace add m-ridha/indonesian-linguist` and `copilot plugin install indonesian-linguist@indonesian-linguist`. |
-| **Cursor / Windsurf / Cline / Zed / Jules / Amp** | `AGENTS.md`, `skills/indonesian-linguist/` | Copy `AGENTS.md` alongside `skills/indonesian-linguist/` into your project root so relative references resolve (or place `AGENTS.md` in `.windsurf/rules/` or `.clinerules/`; for Cursor `.cursor/rules/`, use a `.mdc` rule wrapper or keep `AGENTS.md` at the project root). |
+| **Cursor / Windsurf / Cline / Zed / Jules / Amp** | `skills/indonesian-linguist/SKILL.md` | Install via `npx skills add m-ridha/indonesian-linguist` (or copy `skills/indonesian-linguist/` into your agent's skills directory, such as `.cursor/skills/` or `.agents/skills/`, without copying this repository's `AGENTS.md`). |
 
 ---
 

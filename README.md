@@ -212,7 +212,7 @@ copilot plugin install indonesian-linguist@indonesian-linguist
 
 ### Cursor, Windsurf, Cline, Zed & Generic Agents
 
-Copy [`AGENTS.md`](AGENTS.md) alongside [`skills/indonesian-linguist/`](skills/indonesian-linguist/SKILL.md) into your project root (or `.windsurf/rules/` / `.clinerules/`; for Cursor, keep `AGENTS.md` at the project root or use a `.mdc` rule in `.cursor/rules/`). See [`docs/agent-portability.md`](docs/agent-portability.md) for the full adapter matrix.
+Install via `npx skills add m-ridha/indonesian-linguist` (automatically places `skills/indonesian-linguist/` into your agent's skills directory, such as `.cursor/skills/` or `.agents/skills/`). If installing manually, copy `skills/indonesian-linguist/` into your project's skills directory without copying this repository's `AGENTS.md`. See [`docs/agent-portability.md`](docs/agent-portability.md) for the full adapter matrix.
 
 ---
 
