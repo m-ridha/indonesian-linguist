@@ -159,6 +159,12 @@ test('skills/indonesian-linguist holds the sole canonical references and auditor
   for (const rel of [...REQUIRED_REFERENCES, skillAuditRel]) {
     assert.ok(fs.existsSync(path.join(root, rel)), `Missing canonical asset: ${rel}`);
   }
+
+  assert.strictEqual(
+    require(path.join(root, 'scripts', 'audit-id.js')),
+    require(path.join(root, skillAuditRel)),
+    'Root scripts/audit-id.js must forward directly to skills/indonesian-linguist/scripts/audit-id.js',
+  );
 });
 
 function isEscapedBacktick(content, pos) {
