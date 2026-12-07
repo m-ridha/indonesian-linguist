@@ -126,22 +126,22 @@ function isGitIgnored(relPath) {
   }
 }
 
-function getAllFilesRecursively(dir, ignoreNames = []) {
-  const results = [];
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
-  for (const entry of entries) {
-    if (ignoreNames.includes(entry.name)) continue;
-    const full = path.join(dir, entry.name);
-    const rel = path.relative(root, full);
-    if (isGitIgnored(rel)) continue;
+function assertNoSymlinks(absDir) {
+  const relDir = path.relative(root, absDir);
+  assert.ok(!fs.lstatSync(absDir).isSymbolicLink(), `${relDir} must not be a symlink`);
 
+  const entries = fs.readdirSync(absDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const entryPath = path.join(absDir, entry.name);
+    const entryRel = path.relative(root, entryPath);
+    assert.ok(
+      !entry.isSymbolicLink() && !fs.lstatSync(entryPath).isSymbolicLink(),
+      `${entryRel} must not be a symlink`,
+    );
     if (entry.isDirectory()) {
-      results.push(...getAllFilesRecursively(full, ignoreNames));
-    } else if (entry.isFile()) {
-      results.push(full);
+      assertNoSymlinks(entryPath);
     }
   }
-  return results;
 }
 
 test('skills/indonesian-linguist holds the sole canonical references and auditor without symlinks or root duplicates', () => {
@@ -153,20 +153,11 @@ test('skills/indonesian-linguist holds the sole canonical references and auditor
   );
   assert.ok(fs.existsSync(path.join(root, 'scripts', 'audit-id.js')), 'Root scripts/audit-id.js CLI shim must exist');
 
-  const skillRefFiles = getAllFilesRecursively(path.join(root, 'skills', SKILL_NAME, 'references')).map((p) =>
-    path.relative(root, p),
-  );
+  assertNoSymlinks(path.join(root, 'skills', SKILL_NAME));
+
   const skillAuditRel = path.join('skills', SKILL_NAME, 'scripts', 'audit-id.js');
-  assert.ok(fs.existsSync(path.join(root, skillAuditRel)), `Missing canonical auditor: ${skillAuditRel}`);
-
-  for (const rel of [...skillRefFiles, skillAuditRel]) {
-    const absPath = path.join(root, rel);
-    assert.ok(!fs.lstatSync(absPath).isSymbolicLink(), `${rel} must be a real file, not a symlink`);
-  }
-
-  for (const dir of ['references', 'scripts']) {
-    const absDir = path.join(root, 'skills', SKILL_NAME, dir);
-    assert.ok(!fs.lstatSync(absDir).isSymbolicLink(), `skills/${SKILL_NAME}/${dir} must not be a symlink`);
+  for (const rel of [...REQUIRED_REFERENCES, skillAuditRel]) {
+    assert.ok(fs.existsSync(path.join(root, rel)), `Missing canonical asset: ${rel}`);
   }
 });
 
