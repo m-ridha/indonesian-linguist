@@ -32,7 +32,7 @@ This directory houses modular domain and subculture glossaries for `indonesian-l
 
 To expand `indonesian-linguist` for a new industry or subculture (e.g., `logistics-and-supply-chain.md`, `legal-and-privacy.md`, `gaming-and-esports.md`):
 
-1. Create `references/domains/<domain-name>.md`.
+1. Create `skills/indonesian-linguist/references/domains/<domain-name>.md`.
 2. Structure the file with:
    - **Standard Community Loanwords vs. Calque Traps** (table of EN source, literal machine trap to avoid, recommended Indonesian term, and context).
    - **Semantic Field Disambiguations** (terms whose translation changes by context or capitalization).

@@ -16,17 +16,19 @@ Contains the repository-level CLI forwarding shim [`audit-id.js`](audit-id.js) (
 - `parseIosStringsLocale(stringsContent: string) -> Record<string, unknown>`: `[scripts/audit-id.js:parseIosStringsLocale]` Parses iOS `.strings` key-value catalogs (`"key" = "value";`) while handling C-style comments and escape sequences.
 - `sanitizeDiagnostic(str: string) -> string` & `truncateToUtf8ByteLimit(str: string, maxBytes: number) -> string`: `[scripts/audit-id.js:sanitizeDiagnostic]` Escape control and bidirectional override characters in CLI diagnostics and safely truncate strings without splitting UTF-8 code points.
 - `generateSpaceEngine() -> string` & `build() -> void`: `[scripts/build-space-engine.js:generateSpaceEngine]` Generate `space/engine.bundle.js` from `audit-id.js` and synchronize the `#app-version` badge in `space/index.html`.
+- `runCli() -> void`: `[scripts/audit-id.js:runCli]` Executes the CLI argument parser and file runner (invoked by the root forwarding shim when `require.main === module`).
 - CLI Runner: `node scripts/audit-id.js [options] <path> [...]` `[scripts/audit-id.js]` Audits one or more files and exits with code `0` when clean, or `1` when findings exist (unless `--warn-only` is passed). Supports `-h, --help` for usage, `--json` for machine-readable JSON output in CI, `--source <file>` to compare against a source catalog (`.json`/`.js`/`.mjs`/`.xml`/`.strings`), `--ignore-keys <k1,k2,...>` for key scoping/exceptions (supports wildcards like `picker.*`), `--warn-only` to report audit findings but exit with code `0` (file-read and parse errors still exit with code `1`), `--min-fallback <n>` to customize fallback thresholds, `--pronoun <Anda|kamu|any>` to enforce pronoun consistency, and `--register <formal|casual|any>` as an alias for formal/casual register policy.
 
 ## Invariants
 
 - **Zero External Dependencies**: Uses only Node.js built-in modules (`fs`, `path`). `[scripts/audit-id.js]`
-- **Case-Sensitive UI Key Disambiguation**: Flags `'Back': 'Punggung'` (capital `B`, UI navigation button) while permitting `'back': 'punggung'` (lowercase `b`, anatomical muscle filter). `[scripts/audit-id.js:KNOWN_CALQUE_TRAPS]`
-- **Retained Loanword & Autonym Allowlist**: Excludes canonical retained fitness/developer/fintech loanwords, Latin anatomical terms, official brand and payment-rail names (`Face ID`, `Touch ID`, `iCloud Keychain`, `Google Password Manager`, `Health Connect`, `Apple Health`, `Apple Watch`, `Digital Crown`, `Dynamic Island`, `Google Play`, `App Store`, `Cloudflare Access`, `SatuSehat`, `Mobile JKN`, `QRIS`, `BI-FAST`, `Virtual Account`), and language-picker autonyms (`Bahasa Indonesia (ID)`, `Bahasa Melayu`, `English (US)`, locale codes) from false-positive `silent-fallback` warnings. `[scripts/audit-id.js:RETAINED_LOANWORD_PATTERNS]`
+- **Case-Sensitive UI Key Disambiguation**: Flags `'Back': 'Punggung'` (capital `B`, UI navigation button) while permitting `'back': 'punggung'` (lowercase `b`, anatomical muscle filter). `[skills/indonesian-linguist/scripts/audit-id.js:KNOWN_CALQUE_TRAPS]`
+- **Retained Loanword & Autonym Allowlist**: Excludes canonical retained fitness/developer/medical/fintech loanwords (`USG`, `CT Scan`, `MRI`, `EKG`, etc.), Latin anatomical terms, official brand and payment-rail names (`Face ID`, `Touch ID`, `iCloud Keychain`, `Google Password Manager`, `Health Connect`, `Apple Health`, `Apple Watch`, `Digital Crown`, `Dynamic Island`, `Google Play`, `App Store`, `Cloudflare Access`, `SatuSehat`, `Mobile JKN`, `QRIS`, `BI-FAST`, `Virtual Account`), and language-picker autonyms (`Bahasa Indonesia (ID)`, `Bahasa Melayu`, `English (US)`, locale codes) from false-positive `silent-fallback` warnings. `[skills/indonesian-linguist/scripts/audit-id.js:RETAINED_LOANWORD_PATTERNS]`
 
 ## Side Effects
 
 - When invoked directly as a CLI script (`require.main === module`), reads the target file from disk, prints audit findings to `stdout`/`stderr`, and terminates the process with exit code `0` or `1`. `[scripts/audit-id.js]`
+- Running `npm run build:space` (`[scripts/build-space-engine.js:build]`) writes `space/engine.bundle.js` and updates the `#app-version` badge in `space/index.html`. `[scripts/build-space-engine.js]`
 
 ## Verification
 
